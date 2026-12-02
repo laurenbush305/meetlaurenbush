@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
             mapfile -t FILES < <(
               git diff --name-only "$BEFORE" "$GITHUB_SHA" -- '*.html' 'assets/css/**' 'assets/js/**' 'assets/img/**' \
                 | while read -r f; do [[ -f "$f" ]] && printf '%s\n' "$f"; done \
-                | head -n 8
+                | sort -u
             )
           fi
 
@@ -60,6 +60,8 @@ jobs:
               project-pickleball-bag.html
               project-dear-diary-montis.html
               project-honcho-centerline.html
+              project-live-hosting.html
+              talent-resume.html
             )
           fi
 

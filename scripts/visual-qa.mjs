@@ -15,17 +15,19 @@ const fullWidthNames = viewports.map(v => v[0]);
 const routes = [
   {
     key: 'home', path: '/', viewportNames: fullWidthNames,
-    scenes: [['hero','.v2-hero'],['about','#engine'],['work','#work'],['live','.v2-live'],['depth','.v2-depth'],['book','#book']]
+    scenes: [['hero','.v2-hero'],['about','#engine'],['work','#work'],['live','.v2-live'],['current','#current-experience'],['depth','.v2-depth'],['book','#book']]
   },
   {
     key: 'casting', path: '/casting-sheet.html', viewportNames: fullWidthNames,
-    scenes: [['hero','.casting-hero'],['doors','.door-section'],['range','.range-section'],['files','#selected-files'],['operator','.operator-section'],['booking','.booking-section']]
+    scenes: [['hero','.casting-hero'],['doors','.door-section'],['range','.range-section'],['files','#selected-files'],['current','#current-experience'],['operator','.operator-section'],['booking','.booking-section']]
   },
   { key:'project-scrambled', path:'/project-scrambled-up.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
   { key:'project-finance', path:'/project-finance-explainer.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
   { key:'project-wimpb', path:'/project-pickleball-bag.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
   { key:'project-montis', path:'/project-dear-diary-montis.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
-  { key:'project-centerline', path:'/project-honcho-centerline.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] }
+  { key:'project-centerline', path:'/project-honcho-centerline.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
+  { key:'hosting', path:'/project-live-hosting.html', viewportNames:['desktop','mobile390','mobile360'], scenes:[['video','figure'],['credits','.lb-career-grid']] },
+  { key:'resume', path:'/talent-resume.html', viewportNames:['desktop','mobile390','mobile360'], scenes:[['experience','.lb-resume-section']] }
 ];
 
 const manifest = { sha, capturedAt: new Date().toISOString(), site, browsers: {} };
@@ -86,6 +88,43 @@ const testProjectInteractions = async page => {
   if (!(await page.locator('.project-back[href*="casting-sheet"]').first().count())) failures.push('Project back-to-casting link missing');
   if (!(await page.locator('.project-close a[href^="mailto:"]').first().count())) failures.push('Project booking mailto link missing');
   if (!(await page.locator('link[rel~="icon"]').count())) failures.push('Project favicon link missing');
+  return failures;
+};
+
+const testNewPages = async (page, key) => {
+  const failures = [];
+  if(key==='hosting'){
+    if(!await page.locator('video[controls] source[src="assets/video/host-full-r4.mp4"]').count()) failures.push('Hosting video missing');
+    else {
+      const media = await page.locator('video').evaluate(v => new Promise(resolve => {
+        if(v.readyState>=1) return resolve({duration:v.duration,error:v.error?.message||null});
+        const finish=()=>resolve({duration:v.duration,error:v.error?.message||null});
+        v.addEventListener('loadedmetadata',finish,{once:true});
+        v.addEventListener('error',finish,{once:true});
+        setTimeout(finish,12000);
+      }));
+      if(!Number.isFinite(media.duration)||media.duration<=0||media.error) failures.push('Hosting video metadata failed');
+    }
+  }
+  if(key==='resume'){
+    if(!await page.getByRole('button',{name:'Print / Save as PDF'}).count()) failures.push('Resume print action missing');
+    if(!await page.locator('.lb-resume-section').count()) failures.push('Resume sections missing');
+  }
+  return failures;
+};
+
+const testSocialAndCurrentExperience = async (page,key) => {
+  const failures = [];
+  for(const href of ['https://www.instagram.com/islandvibes305/','https://www.tiktok.com/@islandvibes305','https://www.linkedin.com/in/lauren-bush-305/']){
+    const link=page.locator('a[href="'+href+'"]').first();
+    if(!await link.count()||!await link.isVisible()) failures.push('Social link missing or hidden: '+href);
+  }
+  if(['home','casting'].includes(key)){
+    for(const role of ['Dirty South Trivia','Honcho Pickleball','Urban Wine Walks','Montis','Spelman Women Vote','Community Rising']){
+      if(!await page.locator('#current-experience article').filter({hasText:role}).count()) failures.push('Current experience missing: '+role);
+    }
+    for(const href of ['project-live-hosting.html','talent-resume.html']) if(!await page.locator('a[href="'+href+'"]').count()) failures.push('New page link missing: '+href);
+  }
   return failures;
 };
 
@@ -159,7 +198,8 @@ async function runBrowser(browserName, browser, browserRoutes, screenshot=true) 
       await page.goto(`${site}${route.path}?visualqa=${sha}-${browserName}-${route.key}-${name}-${Date.now()}`, { waitUntil:'networkidle', timeout:60000 });
       await page.evaluate(() => document.fonts?.ready);
 
-      const interactionFailures = route.key === 'home' ? await testHomeInteractions(page) : route.key === 'casting' ? await testCastingInteractions(page) : await testProjectInteractions(page);
+      const interactionFailures = route.key === 'home' ? await testHomeInteractions(page) : route.key === 'casting' ? await testCastingInteractions(page) : ['hosting','resume'].includes(route.key) ? await testNewPages(page,route.key) : await testProjectInteractions(page);
+      interactionFailures.push(...await testSocialAndCurrentExperience(page,route.key));
       interactionFailures.push(...await testInternalAnchors(page));
 
       const max = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -194,7 +234,7 @@ await runBrowser('chromium', chrome, routes, true);
 await chrome.close();
 
 const safariLike = await webkit.launch({ headless:true });
-await runBrowser('webkit', safariLike, routes.filter(r => ['home','casting'].includes(r.key)), true);
+await runBrowser('webkit', safariLike, routes.filter(r => ['home','casting','hosting','resume'].includes(r.key)), true);
 await safariLike.close();
 
 fs.writeFileSync('qa-artifacts/manifest.json',JSON.stringify(manifest,null,2));
