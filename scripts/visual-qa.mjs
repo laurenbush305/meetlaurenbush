@@ -26,7 +26,7 @@ const routes = [
   { key:'project-wimpb', path:'/project-pickleball-bag.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
   { key:'project-montis', path:'/project-dear-diary-montis.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
   { key:'project-centerline', path:'/project-honcho-centerline.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
-  { key:'hosting', path:'/project-live-hosting.html', viewportNames:['desktop','mobile390','mobile360'], scenes:[['video','figure'],['credits','.lb-career-grid']] },
+  { key:'hosting', path:'/project-live-hosting.html', viewportNames:['desktop','mobile390','mobile360'], scenes:[['flyer','.lb-trivia-feature'],['video','video'],['credits','.lb-career-grid']] },
   { key:'resume', path:'/talent-resume.html', viewportNames:['desktop','mobile390','mobile360'], scenes:[['experience','.lb-resume-section']] }
 ];
 
@@ -118,6 +118,16 @@ const testSocialAndCurrentExperience = async (page,key) => {
   for(const href of ['https://www.instagram.com/islandvibes305/','https://www.tiktok.com/@islandvibes305','https://www.linkedin.com/in/lauren-bush-305/']){
     const link=page.locator('a[href="'+href+'"]').first();
     if(!await link.count()||!await link.isVisible()) failures.push('Social link missing or hidden: '+href);
+  }
+  if(['home','casting','hosting'].includes(key)){
+    const poster=page.locator('img.lb-trivia-poster').first();
+    if(!await poster.count()) failures.push('Dirty South Trivia poster missing');
+    else {
+      await poster.scrollIntoViewIfNeeded();
+      try { await poster.evaluate(img=>img.decode()); } catch { failures.push('Dirty South Trivia poster failed to load'); }
+      const imageState=await poster.evaluate(img=>({width:img.naturalWidth,height:img.naturalHeight,renderWidth:img.getBoundingClientRect().width}));
+      if(imageState.width!==864||imageState.height!==1536||imageState.renderWidth<=0) failures.push('Dirty South Trivia poster incorrect dimensions or hidden');
+    }
   }
   if(['home','casting'].includes(key)){
     for(const role of ['Dirty South Trivia','Honcho Pickleball','Urban Wine Walks','Montis','Spelman Women Vote','Community Rising']){
