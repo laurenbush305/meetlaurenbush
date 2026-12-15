@@ -387,3 +387,66 @@
 .cast58 .operator-photo{display:block!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important}
 .cast58 .operator-photo img{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;object-fit:contain!important}
 @media(min-width:901px){.home-v2 .v2-hero h1{font-size:clamp(48px,5.6vw,88px)!important}.home-v2 .v2-hero h1 span{white-space:normal!important}}
+
+/* Finance: full-width uncropped chart and presenter, including on phones. */
+.project-file.finance-file .project-hero-media,
+.project-file.finance-file .evidence-media{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:16/9!important;margin:0!important;overflow:hidden!important;background:#08111f!important;
+}
+.project-file.finance-file .project-hero-media img,
+.project-file.finance-file .evidence-media video{
+  display:block!important;position:relative!important;inset:auto!important;
+  width:100%!important;max-width:100%!important;height:100%!important;min-height:0!important;
+  aspect-ratio:16/9!important;object-fit:contain!important;object-position:center!important;
+}
+@media(max-width:900px){
+ .project-file.finance-file .project-hero,.project-file.finance-file .project-evidence,
+ .project-file.finance-file .project-evidence-wrap{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;box-sizing:border-box!important}
+ .project-file.finance-file .project-hero-media,.project-file.finance-file .evidence-media{grid-column:1!important;grid-row:auto!important;transform:none!important;align-self:start!important}
+ .project-file.finance-file .project-hero-copy,.project-file.finance-file .evidence-copy{min-width:0!important;max-width:100%!important}
+}
+/* Casting sheet: purpose-built compact Letter print edition. */
+@page {size:Letter;margin:.48in .55in}
+@media print{
+ html:has(body.cast58),body.cast58{width:auto!important;min-width:0!important;height:auto!important;background:white!important;color:#08111f!important}
+ body.cast58 *{color:#08111f!important;text-shadow:none!important;box-shadow:none!important;animation:none!important;transform:none!important}
+ body.cast58{font:10pt/1.3 Arial,sans-serif!important}
+ body.cast58 .topbar,body.cast58 .skip,body.cast58 .signal-seam,body.cast58 .casting-number,body.cast58 .range-section,
+ body.cast58 .operator-section,body.cast58 .lb-trivia-flyer,body.cast58 .casting-actions,body.cast58 .lb-social-links,
+ body.cast58 .file-media,body.cast58 .file-number,body.cast58 .file-action small,body.cast58 .casting-foot{display:none!important}
+ body.cast58 section,body.cast58 main,body.cast58 figure,body.cast58 .casting-hero-copy,
+ body.cast58 .booking-wrap,body.cast58 .booking-panel,body.cast58 .booking-copy{
+  position:static!important;height:auto!important;min-height:0!important;max-height:none!important;max-width:none!important;
+  margin:0!important;padding:0!important;background:white!important;border:0!important;overflow:visible!important;
+ }
+ body.cast58 .casting-hero{display:grid!important;grid-template-columns:1.45in minmax(0,1fr)!important;gap:.22in!important;align-items:start!important;break-inside:avoid!important}
+ body.cast58 .casting-hero-media{display:block!important;width:1.45in!important;height:2.175in!important;min-height:0!important;overflow:hidden!important}
+ body.cast58 .casting-hero-media img{position:static!important;width:100%!important;height:100%!important;object-fit:contain!important}
+ body.cast58 h1{font:700 34pt/1 Arial,sans-serif!important;letter-spacing:-.04em!important;margin:0 0 5pt!important}
+ body.cast58 h1 br{display:none}
+ body.cast58 h2{font:700 17pt/1.1 Arial,sans-serif!important;letter-spacing:-.02em!important;margin:10pt 0 5pt!important}
+ body.cast58 h3{font:700 11pt/1.2 Arial,sans-serif!important;margin:2pt 0!important}
+ body.cast58 p,body.cast58 small,body.cast58 li,body.cast58 .casting-role,body.cast58 .casting-line,
+ body.cast58 .booking-row strong,body.cast58 .casting-status b{font:10pt/1.3 Arial,sans-serif!important;max-width:none!important;margin:3pt 0!important}
+ body.cast58 .section-code,body.cast58 .mono,body.cast58 .lb-kicker,body.cast58 .booking-row span{font:700 8pt/1.2 Arial,sans-serif!important;letter-spacing:.04em!important;margin:4pt 0!important}
+ body.cast58 .casting-status{display:flex!important;flex-wrap:wrap!important;gap:6pt 12pt!important;margin:6pt 0!important;padding:0!important}
+ body.cast58 .casting-status span{display:block!important;font-size:8pt!important}
+ body.cast58 .casting-current-live{padding:4pt 0!important;margin:5pt 0!important}
+ body.cast58 .casting-current-live strong{font:700 11pt/1.2 Arial,sans-serif!important}
+ body.cast58 .door-head,body.cast58 .proof-head,body.cast58 .doors,body.cast58 .file-list,
+ body.cast58 .booking-wrap,body.cast58 .booking-panel,body.cast58 .lb-credit-list{display:block!important}
+ body.cast58 .door,body.cast58 .file-row,body.cast58 .credit,body.cast58 .lb-credit-list li,body.cast58 .booking-row{
+  display:block!important;position:static!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:4pt 0!important;gap:0!important;border:0!important;border-bottom:1px solid #d2d7de!important;
+  background:white!important;break-inside:avoid!important;overflow:visible!important
+ }
+ body.cast58 .file-copy,body.cast58 .file-action{display:block!important;position:static!important;margin:0!important;padding:0!important;min-height:0!important;max-width:none!important}
+ body.cast58 .file-action a,body.cast58 .lb-profile-cta,body.cast58 .booking-panel a{display:inline!important;padding:0!important;margin:0!important;min-height:0!important;font-size:9pt!important;background:none!important;border:0!important}
+ body.cast58 .credit-strip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3pt 12pt!important;padding:0!important;margin:8pt 0!important}
+ body.cast58 .proof-section{break-before:page!important;page-break-before:always!important}
+ body.cast58 #current-experience .lb-credit-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 12pt!important}
+ body.cast58 .booking-section{break-inside:avoid!important}
+ body.cast58 a{text-decoration:underline!important}
+}
