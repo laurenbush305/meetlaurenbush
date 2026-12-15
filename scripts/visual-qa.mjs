@@ -95,7 +95,7 @@ const testProjectInteractions = async page => {
 const testNewPages = async (page, key) => {
   const failures = [];
   if(key==='hosting'){
-    if(!await page.locator('video[controls] source[src="assets/video/host-full-r4.mp4"]').count()) failures.push('Hosting video missing');
+    if(!await page.locator('video[controls] source[src="assets/video/white-claw-zero-proof-host-web.mp4"]').count()) failures.push('Hosting video missing');
     else {
       const media = await page.locator('video').evaluate(v => new Promise(resolve => {
         if(v.readyState>=1) return resolve({duration:v.duration,error:v.error?.message||null});
