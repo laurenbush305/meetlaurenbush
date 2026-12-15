@@ -382,3 +382,8 @@
  .home-v2 .v2-hero-visual{min-height:0!important;aspect-ratio:4/5!important}
  .home-v2 .v2-hero-visual img{object-fit:contain!important}
 }
+
+/* Browser-capture correction: an absolutely positioned image cannot size its parent. */
+.cast58 .operator-photo{display:block!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+.cast58 .operator-photo img{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;object-fit:contain!important}
+@media(min-width:901px){.home-v2 .v2-hero h1{font-size:clamp(48px,5.6vw,88px)!important}.home-v2 .v2-hero h1 span{white-space:normal!important}}
