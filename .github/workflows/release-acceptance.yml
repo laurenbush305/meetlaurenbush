@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - '*.html'
       - 'assets/**'
+      - 'PublicRelease_*.jpg'
       - 'scripts/release-qa.mjs'
       - '.github/workflows/release-acceptance.yml'
 permissions:
@@ -52,6 +53,7 @@ jobs:
             done
           fi
           test ! -d .media-staging
+          for f in PublicRelease_Home_1440.jpg PublicRelease_Home_360.jpg PublicRelease_Home_390.jpg PublicRelease_RandomScroll.jpg; do test ! -f "$f"; done
           test "$(sha256sum assets/video/white-claw-zero-proof-host-web.mp4 | cut -d' ' -f1)" = 188346f58c0974891613d6e1e87b0c8fd8af74eaa0dc3d854be62a39ee325db1
           test "$(sha256sum assets/video/finance-explainer-web.mp4 | cut -d' ' -f1)" = be8170d0b993f8bbf7cd9cb203ab5738057bee30e51f013643290c01e2887845
           test "$(sha256sum assets/video/montis-full-web.mp4 | cut -d' ' -f1)" = a8a00905c4bc1ecdbc01d232ced212422d592c6503e8777761985ed56e72d23c
