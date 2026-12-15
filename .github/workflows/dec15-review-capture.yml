@@ -1,7 +1,6 @@
 name: Dec 15 private review capture
 on:
-  push:
-    branches: [final-build-20261215]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
