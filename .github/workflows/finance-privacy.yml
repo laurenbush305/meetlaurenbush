@@ -1,74 +1,49 @@
-name: Correct cropped finance masks
+name: Inspect finance phone and casting print
 on:
   push:
     branches: [final-build-20261215]
-    paths: ['.github/workflows/finance-privacy.yml']
+    paths: ['.github/workflows/finance-privacy.yml','assets/css/a5218-last-cleanup.css']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  correct:
+  inspect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          ref: final-build-20261215
-          fetch-depth: 0
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil ffmpeg
-      - name: Inspect and correct original cropped stills
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium && sudo apt-get install -y poppler-utils
+      - name: Inspect actual render and print
         shell: bash
         run: |
-          set -euo pipefail
-          mkdir -p privacy-final
-          python3 - <<'PY'
-          from PIL import Image,ImageDraw,ImageOps
-          from pathlib import Path
-          import subprocess,io,hashlib,json
-          base='1b3e4b9425fd0ebce6508574011749c94ef9997b'
-          masks={
-           'assets/img/a55/finance-lauren-crop.jpg':(0,0,113,54),
-           'assets/img/a56/finance-chart-transmission.jpg':(0,0,503,13),
-           'assets/img/a55/finance-chart-crop.jpg':None,
-           'assets/img/a56/host-ceiling-detail.jpg':None,
-          }
-          for p,mask in masks.items():
-              original=subprocess.check_output(['git','show',base+':'+p])
-              if mask is None:
-                  Path(p).write_bytes(original)
-              else:
-                  im=Image.open(io.BytesIO(original)).convert('RGB')
-                  x,y,w,h=mask
-                  ImageDraw.Draw(im).rectangle((x,y,x+w-1,y+h-1),fill=(11,79,158))
-                  im.save(p,quality=96)
-          stills=[Path(p) for p in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if p and Path(p).suffix.lower() in ('.jpg','.jpeg','.png','.webp') and 'finance' in p.lower()]
-          sheet=Image.new('RGB',(1000,((len(stills)+1)//2)*310),'white')
-          d=ImageDraw.Draw(sheet)
-          for i,p in enumerate(stills):
-              with Image.open(p) as im: thumb=ImageOps.contain(im.convert('RGB'),(500,280))
-              x=i%2*500;y=i//2*310;sheet.paste(thumb,(x,y));d.text((x+3,y+282),str(p),fill='black')
-          sheet.save('privacy-final/stills.jpg',quality=95)
-          # Contact sheets of all other tracked raster assets, for possible renamed or composite finance stills.
-          others=[Path(p) for p in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if p and Path(p).suffix.lower() in ('.jpg','.jpeg','.png','.webp','.gif') and Path(p) not in stills]
-          for start in range(0,len(others),60):
-              group=others[start:start+60];sheet=Image.new('RGB',(1200,((len(group)+5)//6)*150),'white');d=ImageDraw.Draw(sheet)
-              for i,p in enumerate(group):
-                  x=i%6*200;y=i//6*150
-                  try:
-                      with Image.open(p) as im: thumb=ImageOps.contain(im.convert('RGB'),(196,120))
-                      sheet.paste(thumb,(x,y))
-                  except Exception: pass
-                  d.text((x,y+121),str(start+i)+' '+p.name[:26],fill='black')
-              sheet.save('privacy-final/other-assets-%03d.jpg'%start,quality=85)
-          Path('privacy-final/other-assets.txt').write_text('\n'.join(str(p) for p in others))
-          print('Finance SHA256',hashlib.sha256(Path('assets/video/finance-explainer-web.mp4').read_bytes()).hexdigest())
-          PY
-          git add -u
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Apply exact cropped-still masks; restore unrelated and already-safe originals'
-          git push origin HEAD:final-build-20261215
+          mkdir -p final-inspection
+          npx --yes http-server . -p 8080 -s &
+          for n in $(seq 1 60); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs';
+          const browser=await chromium.launch();
+          const page=await browser.newPage({viewport:{width:390,height:844}});
+          await page.goto('http://127.0.0.1:8080/project-finance-explainer.html',{waitUntil:'networkidle'});
+          await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}))});
+          await page.screenshot({path:'final-inspection/finance-phone.png',fullPage:true});
+          await page.locator('.evidence-media video').scrollIntoViewIfNeeded();
+          await page.screenshot({path:'final-inspection/finance-video-phone.png'});
+          const bounds=await page.locator('.evidence-media video').evaluate(v=>{const r=v.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height,fit:getComputedStyle(v).objectFit,viewport:innerWidth}});
+          await page.setViewportSize({width:1440,height:1000});
+          await page.goto('http://127.0.0.1:8080/casting-sheet.html',{waitUntil:'networkidle'});
+          await page.evaluate(()=>document.fonts.ready);
+          await page.emulateMedia({media:'print'});
+          await page.pdf({path:'final-inspection/casting-letter.pdf',format:'Letter',printBackground:true,preferCSSPageSize:true});
+          fs.writeFileSync('final-inspection/finance-bounds.json',JSON.stringify(bounds,null,2));console.log(bounds);
+          await browser.close();
+          JS
+          pdfinfo final-inspection/casting-letter.pdf
+          pdftoppm -r 100 -png final-inspection/casting-letter.pdf final-inspection/casting-page
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: finance-final-inspection
-          path: privacy-final
+          name: finance-phone-and-casting-print
+          path: final-inspection
           retention-days: 7
