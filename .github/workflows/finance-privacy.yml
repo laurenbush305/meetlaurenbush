@@ -107,12 +107,7 @@ jobs:
           inventory={'redacted':records,'candidate_image_names':[str(p) for p in images if re.search(r'explain|think|finance|market|trading|poster|share|social',str(p),re.I)],'video_names':[str(p) for p in videos],'archives':[str(p) for p in files if p.suffix.lower() in ('.zip','.7z','.tar','.gz','.pdf','.psd','.mov')]}
           Path('privacy-qa/inventory.json').write_text(json.dumps(inventory,indent=2))
           print(json.dumps(inventory,indent=2))
-          # Replace the expected digest in the release workflow only.
-          sha=next(r['sha256'] for r in records if r['path']=='assets/video/finance-explainer-web.mp4')
-          wf=Path('.github/workflows/release-acceptance.yml')
-          s=wf.read_text(); old='b687f5aff1721ed408e05443bfae6af6f68c381efd8969c755224c7ac45bca9e'
-          assert old in s
-          wf.write_text(s.replace(old,sha))
+          # SHA-256 is updated in the workflow via the authenticated repository connector.
           PY
           git add -u
           git config user.name 'github-actions[bot]'
