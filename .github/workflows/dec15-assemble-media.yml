@@ -1,4 +1,4 @@
-name: Assemble approved hosting film
+name: Assemble approved portfolio films
 on:
   push:
     branches: [final-build-20261215]
@@ -12,54 +12,48 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: final-build-20261215
-          fetch-depth: 1
-      - name: Reassemble and verify approved web derivative
+      - name: Reassemble exact approved web derivatives
         shell: bash
         run: |
           set -euo pipefail
-          test "$(find .media-staging -name 'host.part*' | wc -l)" -eq 20
-          cat .media-staging/host.part* | base64 -d > assets/video/white-claw-zero-proof-host-web.mp4
-          echo '188346f58c0974891613d6e1e87b0c8fd8af74eaa0dc3d854be62a39ee325db1  assets/video/white-claw-zero-proof-host-web.mp4' | sha256sum -c -
+          test "$(find .media-staging -name 'finance.part*' | wc -l)" -eq 6
+          test "$(find .media-staging -name 'montis.part*' | wc -l)" -eq 16
+          cat .media-staging/finance.part* | base64 -d > assets/video/finance-explainer-web.mp4
+          cat .media-staging/montis.part* | base64 -d > assets/video/montis-full-web.mp4
+          echo 'b687f5aff1721ed408e05443bfae6af6f68c381efd8969c755224c7ac45bca9e  assets/video/finance-explainer-web.mp4' | sha256sum -c -
+          echo 'a8a00905c4bc1ecdbc01d232ced212422d592c6503e8777761985ed56e72d23c  assets/video/montis-full-web.mp4' | sha256sum -c -
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height -of json assets/video/white-claw-zero-proof-host-web.mp4
-          ffmpeg -v error -i assets/video/white-claw-zero-proof-host-web.mp4 -f null -
+          for f in assets/video/{finance-explainer-web,montis-full-web,white-claw-zero-proof-host-web}.mp4; do
+            ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height -of json "$f"
+            ffmpeg -v error -i "$f" -f null -
+          done
+          ffmpeg -v error -y -ss 50 -i assets/video/white-claw-zero-proof-host-web.mp4 -frames:v 1 -q:v 3 assets/img/white-claw-host-film-poster.jpg
           python3 - <<'PY'
           from pathlib import Path
-          p=Path('project-live-hosting.html')
+          p=Path('project-finance-explainer.html')
           s=p.read_text()
-          old='assets/video/host-full-r4.mp4'
-          assert old in s
-          s=s.replace(old,'assets/video/white-claw-zero-proof-host-web.mp4')
-          s=s.replace('7-second Honcho league-night microphone hosting preview. Branded event footage, not a Dirty South Trivia recording.','Life Beyond Play · Honcho × White Claw Zero Proof · 137-second original branded hosting film. Host / On-Camera Talent / Creator / Editor.')
-          s=s.replace('A short preview of Lauren’s Honcho league-night field hosting and sponsor storytelling.','A full episode of Life Beyond Play, featuring Lauren’s on-location hosting and sponsor storytelling for Honcho × White Claw Zero Proof.')
+          assert 'assets/video/explain-finance.mp4' in s
+          s=s.replace('assets/video/explain-finance.mp4','assets/video/finance-explainer-web.mp4').replace('<video controls muted playsinline','<video controls playsinline aria-label="Finance education explainer with sound"')
+          s=s.replace('The visual excerpt shows Lauren working through technical material on camera.','In this teaching excerpt, Lauren explains Heikin Ashi candles for visual learners, making trend movement easier to follow.')
+          s=s.replace('8-second silent finance excerpt · visual sample, no audio','85-second financial education excerpt · original audio')
           p.write_text(s)
-          p=Path('scripts/visual-qa.mjs')
-          s=p.read_text().replace(old,'assets/video/white-claw-zero-proof-host-web.mp4')
+          p=Path('project-dear-diary-montis.html')
+          s=p.read_text()
+          assert 'assets/video/create-montis-r4.mp4' in s
+          s=s.replace('assets/video/create-montis-r4.mp4','assets/video/montis-full-web.mp4').replace('<video controls playsinline','<video controls playsinline aria-label="Dear Diary for Montis, full original film"')
+          s=s.replace('This short teaser introduces the original concept and creative treatment.','The full film brings the original concept, voice, product story and edit together.')
+          s=s.replace('12-second teaser · original footwear film','Full original footwear film · 96.6 seconds · audio on playback')
+          p.write_text(s)
+          p=Path('project-live-hosting.html')
+          s=p.read_text().replace('poster="assets/img/host-poster-wide.jpg"','poster="assets/img/white-claw-host-film-poster.jpg"').replace('<video controls playsinline','<video controls playsinline aria-label="Life Beyond Play, Honcho and White Claw Zero Proof hosting film"')
+          p.write_text(s)
+          p=Path('project-pickleball-bag.html')
+          s=p.read_text().replace('<video controls muted playsinline','<video controls playsinline aria-label="What’s in My Pickleball Bag, product explainer"')
           p.write_text(s)
           PY
           git rm -r .media-staging
-          git add assets/video/white-claw-zero-proof-host-web.mp4 project-live-hosting.html scripts/visual-qa.mjs
+          git add assets/video/finance-explainer-web.mp4 assets/video/montis-full-web.mp4 assets/img/white-claw-host-film-poster.jpg project-finance-explainer.html project-dear-diary-montis.html project-live-hosting.html project-pickleball-bag.html
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Install checksum-verified full White Claw hosting film and remove transfer staging'
+          git commit -m 'Install full Montis and finance films, exact hosting poster and sound-enabled explainers'
           git push origin HEAD:final-build-20261215
-      - name: Inventory existing portfolio media
-        run: |
-          mkdir -p media-inspection
-          python3 - <<'PY'
-          from pathlib import Path
-          import subprocess,json
-          out=[]
-          for p in sorted(Path('assets').rglob('*')):
-              if p.is_file() and p.suffix.lower() in ['.mp4','.mov','.webm','.m4v']:
-                  r=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration,size:stream=codec_type,codec_name,width,height','-of','json',str(p)],capture_output=True,text=True)
-                  try: d=json.loads(r.stdout)
-                  except: d={'error':r.stderr}
-                  out.append({'path':str(p),**d})
-          Path('media-inspection/media.json').write_text(json.dumps(out,indent=2))
-          print(json.dumps(out,indent=2))
-          PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: verified-media-inventory
-          path: media-inspection
