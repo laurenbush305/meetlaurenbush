@@ -52,6 +52,12 @@ jobs:
               cmp "$f" /tmp/live-compare
             done
           fi
+          if [ "$QA_STAGE" = public ]; then
+            for f in PublicRelease_Home_1440.jpg PublicRelease_Home_360.jpg PublicRelease_Home_390.jpg PublicRelease_RandomScroll.jpg; do
+              code=$(curl -sSL --max-time 30 -o /dev/null -w '%{http_code}' "$QA_SITE/$f?release=$GITHUB_SHA")
+              test "$code" = 404
+            done
+          fi
           test ! -d .media-staging
           for f in PublicRelease_Home_1440.jpg PublicRelease_Home_360.jpg PublicRelease_Home_390.jpg PublicRelease_RandomScroll.jpg; do test ! -f "$f"; done
           test "$(sha256sum assets/video/white-claw-zero-proof-host-web.mp4 | cut -d' ' -f1)" = 188346f58c0974891613d6e1e87b0c8fd8af74eaa0dc3d854be62a39ee325db1
@@ -61,6 +67,12 @@ jobs:
         env:
           QA_SHA: ${{ github.sha }}
         run: node scripts/release-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-browser-results-${{ github.ref_name }}
+          path: release-qa/
+          retention-days: 30
       - name: Existing visual QA suite
         if: always()
         env:
