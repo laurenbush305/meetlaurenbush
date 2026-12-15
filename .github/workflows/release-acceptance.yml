@@ -1,7 +1,7 @@
 name: Portfolio release acceptance
 on:
   push:
-    branches: [main, final-build-20261215]
+    branches: [main, final-build-20261215, art-direction-booking-20261215]
     paths:
       - 'index.html'
       - '*.html'
