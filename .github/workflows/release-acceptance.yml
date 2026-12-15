@@ -1,0 +1,72 @@
+name: Portfolio release acceptance
+on:
+  push:
+    branches: [main, final-build-20261215]
+    paths:
+      - 'index.html'
+      - '*.html'
+      - 'assets/**'
+      - 'scripts/release-qa.mjs'
+      - '.github/workflows/release-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium webkit
+      - name: Candidate server or wait for exact production files
+        shell: bash
+        run: |
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            for n in $(seq 1 40); do
+              if curl -fsSL --max-time 12 "https://meetlaurenbush.com/?release=$GITHUB_SHA-$n" -o /tmp/live-index.html && cmp -s index.html /tmp/live-index.html; then
+                echo "QA_SITE=https://meetlaurenbush.com" >> "$GITHUB_ENV"
+                echo "QA_STAGE=public" >> "$GITHUB_ENV"
+                exit 0
+              fi
+              sleep 10
+            done
+            echo "Live homepage did not match approved release bytes" >&2
+            exit 1
+          else
+            python3 -m http.server 8080 >/tmp/portfolio-server.log 2>&1 &
+            echo "QA_SITE=http://127.0.0.1:8080" >> "$GITHUB_ENV"
+            echo "QA_STAGE=candidate" >> "$GITHUB_ENV"
+          fi
+      - name: Verify source and public media integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$QA_STAGE" = public ]; then
+            for f in index.html casting-sheet.html talent-resume.html project-*.html assets/video/{white-claw-zero-proof-host-web,finance-explainer-web,montis-full-web}.mp4; do
+              curl -fsSL --retry 3 --max-time 60 "$QA_SITE/$f?release=$GITHUB_SHA" -o /tmp/live-compare
+              cmp "$f" /tmp/live-compare
+            done
+          fi
+          test ! -d .media-staging
+          test "$(sha256sum assets/video/white-claw-zero-proof-host-web.mp4 | cut -d' ' -f1)" = 188346f58c0974891613d6e1e87b0c8fd8af74eaa0dc3d854be62a39ee325db1
+          test "$(sha256sum assets/video/finance-explainer-web.mp4 | cut -d' ' -f1)" = b687f5aff1721ed408e05443bfae6af6f68c381efd8969c755224c7ac45bca9e
+          test "$(sha256sum assets/video/montis-full-web.mp4 | cut -d' ' -f1)" = a8a00905c4bc1ecdbc01d232ced212422d592c6503e8777761985ed56e72d23c
+      - name: Real browser release acceptance
+        env:
+          QA_SHA: ${{ github.sha }}
+        run: node scripts/release-qa.mjs
+      - name: Existing visual QA suite
+        if: always()
+        env:
+          QA_SHA: ${{ github.sha }}
+        run: node scripts/visual-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-release-qa-${{ github.ref_name }}
+          path: |
+            release-qa/
+            qa-artifacts/manifest.json
+          retention-days: 30
