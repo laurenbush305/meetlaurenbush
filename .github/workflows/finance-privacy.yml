@@ -1,4 +1,4 @@
-name: Redact finance browser bar
+name: Correct cropped finance masks
 on:
   push:
     branches: [final-build-20261215]
@@ -6,117 +6,69 @@ on:
 permissions:
   contents: write
 jobs:
-  redact:
+  correct:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           ref: final-build-20261215
-      - name: Install media tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-pil
-      - name: Redact and inspect finance assets
+          fetch-depth: 0
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil ffmpeg
+      - name: Inspect and correct original cropped stills
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p privacy-qa
+          mkdir -p privacy-final
           python3 - <<'PY'
-          from pathlib import Path
           from PIL import Image,ImageDraw,ImageOps
-          import subprocess,json,math,re,hashlib
-          def git_files():
-              return [Path(p) for p in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if p]
-          files=git_files()
-          images=[p for p in files if p.suffix.lower() in ('.jpg','.jpeg','.png','.webp','.gif','.avif')]
-          videos=[p for p in files if p.suffix.lower() in ('.mp4','.mov','.webm','.m4v')]
-          image_paths=[p for p in images if re.search(r'finance|heikin|trading|market.analysis|mig.finance',str(p),re.I)]
-          video_paths=[p for p in videos if re.search(r'finance|heikin|trading|market.analysis|mig.finance',str(p),re.I)]
-          # Detect renamed/cropped screen stills with the same distinctive blue browser chrome
-          # and dark trading chart. Include all source variants that match this geometry.
-          def chrome(im):
-              rgb=im.convert('RGB').resize((100,56))
-              top=[rgb.getpixel((x,y)) for y in range(0,8) for x in range(0,82)]
-              bottom=[rgb.getpixel((x,y)) for y in range(12,54) for x in range(0,82)]
-              blue=sum(1 for r,g,b in top if b>55 and b>r*1.45 and b>g*1.17)/len(top)
-              dark=sum(1 for r,g,b in bottom if max(r,g,b)<100)/len(bottom)
-              return blue>.57 and dark>.55
-          for p in images:
-              if p in image_paths: continue
-              try:
-                  with Image.open(p) as im:
-                      w,h=im.size
-                      if w/h>1.4 and chrome(im): image_paths.append(p)
-              except Exception: pass
-          def probe(p):
-              return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration:stream=codec_type,width,height','-of','json',str(p)]))
-          # Inspect video first frames to catch older aliases without finance in their names.
-          video_checks=[]
-          for i,p in enumerate(videos):
-              frame=Path('/tmp')/('video-check-%03d.jpg'%i)
-              try:
-                  subprocess.run(['ffmpeg','-v','error','-ss','0.2','-i',str(p),'-frames:v','1','-y',str(frame)],check=True)
-                  with Image.open(frame) as im:
-                      found=im.width/im.height>1.4 and chrome(im)
-                  if found and p not in video_paths: video_paths.append(p)
-                  video_checks.append((p,frame,found))
-              except Exception: pass
-          required=[Path('assets/video/finance-explainer-web.mp4'),Path('assets/video/explain-finance.mp4')]
-          assert all(p in video_paths for p in required)
-          records=[]
-          def rect(w,h):
-              return (min(w-1,math.ceil(w*798/960)),min(h-1,math.ceil(h*78/510)))
-          for p in sorted(set(image_paths)):
-              with Image.open(p) as src:
-                  im=src.convert('RGB')
-              w,h=im.size
-              if w/h<1.35:
-                  raise RuntimeError('Unexpected portrait finance asset; inspect before redaction: '+str(p))
-              rw,rh=rect(w,h)
-              ImageDraw.Draw(im).rectangle((0,0,rw-1,rh-1),fill=(11,79,158))
-              im.save(p,quality=94)
-              records.append({'path':str(p),'type':'image','size':[w,h],'mask':[0,0,rw,rh]})
-          for p in sorted(set(video_paths)):
-              data=probe(p);v=next(s for s in data['streams'] if s['codec_type']=='video');w,h=v['width'],v['height']
-              if w/h<1.35: raise RuntimeError('Unexpected portrait finance video: '+str(p))
-              rw,rh=rect(w,h)
-              out=p.with_name(p.stem+'.redacted'+p.suffix)
-              subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-i',str(p),'-map','0:v:0','-map','0:a?','-vf',f'drawbox=x=0:y=0:w={rw}:h={rh}:color=0x0b4f9e:t=fill','-c:v','libx264','-preset','medium','-crf','22','-c:a','copy','-movflags','+faststart','-map_metadata','-1','-y',str(out)],check=True)
-              out.replace(p)
-              subprocess.run(['ffmpeg','-v','error','-i',str(p),'-f','null','-'],check=True)
-              records.append({'path':str(p),'type':'video','size':[w,h],'mask':[0,0,rw,rh],'duration':float(data['format']['duration']),'audio':any(s['codec_type']=='audio' for s in data['streams']),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
-          # Capture every 5s plus the last frame from each redacted video.
-          for rec in records:
-              if rec['type']!='video': continue
-              p=Path(rec['path']); dur=rec['duration']; times=sorted(set([0,.5]+list(range(5,int(dur),5))+[max(0,dur-.2)]))
-              thumbw,thumbh=480,270; cols=3; rows=math.ceil(len(times)/cols)
-              sheet=Image.new('RGB',(cols*thumbw,rows*(thumbh+22)),(255,255,255)); draw=ImageDraw.Draw(sheet)
-              for i,t in enumerate(times):
-                  tmp=Path('/tmp/finance-redacted-frame.jpg')
-                  subprocess.run(['ffmpeg','-v','error','-ss',str(t),'-i',str(p),'-frames:v','1','-y',str(tmp)],check=True)
-                  with Image.open(tmp) as im: thumb=ImageOps.contain(im,(thumbw,thumbh))
-                  x=(i%cols)*thumbw;y=(i//cols)*(thumbh+22);sheet.paste(thumb,(x,y));draw.text((x+5,y+thumbh+2),f'{t:.1f}s',fill='black')
-              sheet.save(Path('privacy-qa')/(p.stem+'-frames.jpg'),quality=92)
-          # Redacted stills sheet and asset inventory for inspection; never export raw private frames.
-          stills=[r for r in records if r['type']=='image']
-          if stills:
-              sheet=Image.new('RGB',(1000,math.ceil(len(stills)/2)*310),'white');draw=ImageDraw.Draw(sheet)
-              for i,r in enumerate(stills):
-                  with Image.open(r['path']) as im: thumb=ImageOps.contain(im,(500,280))
-                  x=i%2*500;y=i//2*310;sheet.paste(thumb,(x,y));draw.text((x+3,y+282),r['path'][:78],fill='black')
-              sheet.save('privacy-qa/finance-stills.jpg',quality=93)
-          inventory={'redacted':records,'candidate_image_names':[str(p) for p in images if re.search(r'explain|think|finance|market|trading|poster|share|social',str(p),re.I)],'video_names':[str(p) for p in videos],'archives':[str(p) for p in files if p.suffix.lower() in ('.zip','.7z','.tar','.gz','.pdf','.psd','.mov')]}
-          Path('privacy-qa/inventory.json').write_text(json.dumps(inventory,indent=2))
-          print(json.dumps(inventory,indent=2))
-          # SHA-256 is updated in the workflow via the authenticated repository connector.
+          from pathlib import Path
+          import subprocess,io,hashlib,json
+          base='1b3e4b9425fd0ebce6508574011749c94ef9997b'
+          masks={
+           'assets/img/a55/finance-lauren-crop.jpg':(0,0,113,54),
+           'assets/img/a56/finance-chart-transmission.jpg':(0,0,503,13),
+           'assets/img/a55/finance-chart-crop.jpg':None,
+           'assets/img/a56/host-ceiling-detail.jpg':None,
+          }
+          for p,mask in masks.items():
+              original=subprocess.check_output(['git','show',base+':'+p])
+              if mask is None:
+                  Path(p).write_bytes(original)
+              else:
+                  im=Image.open(io.BytesIO(original)).convert('RGB')
+                  x,y,w,h=mask
+                  ImageDraw.Draw(im).rectangle((x,y,x+w-1,y+h-1),fill=(11,79,158))
+                  im.save(p,quality=96)
+          stills=[Path(p) for p in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if p and Path(p).suffix.lower() in ('.jpg','.jpeg','.png','.webp') and 'finance' in p.lower()]
+          sheet=Image.new('RGB',(1000,((len(stills)+1)//2)*310),'white')
+          d=ImageDraw.Draw(sheet)
+          for i,p in enumerate(stills):
+              with Image.open(p) as im: thumb=ImageOps.contain(im.convert('RGB'),(500,280))
+              x=i%2*500;y=i//2*310;sheet.paste(thumb,(x,y));d.text((x+3,y+282),str(p),fill='black')
+          sheet.save('privacy-final/stills.jpg',quality=95)
+          # Contact sheets of all other tracked raster assets, for possible renamed or composite finance stills.
+          others=[Path(p) for p in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if p and Path(p).suffix.lower() in ('.jpg','.jpeg','.png','.webp','.gif') and Path(p) not in stills]
+          for start in range(0,len(others),60):
+              group=others[start:start+60];sheet=Image.new('RGB',(1200,((len(group)+5)//6)*150),'white');d=ImageDraw.Draw(sheet)
+              for i,p in enumerate(group):
+                  x=i%6*200;y=i//6*150
+                  try:
+                      with Image.open(p) as im: thumb=ImageOps.contain(im.convert('RGB'),(196,120))
+                      sheet.paste(thumb,(x,y))
+                  except Exception: pass
+                  d.text((x,y+121),str(start+i)+' '+p.name[:26],fill='black')
+              sheet.save('privacy-final/other-assets-%03d.jpg'%start,quality=85)
+          Path('privacy-final/other-assets.txt').write_text('\n'.join(str(p) for p in others))
+          print('Finance SHA256',hashlib.sha256(Path('assets/video/finance-explainer-web.mp4').read_bytes()).hexdigest())
           PY
           git add -u
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Permanently redact private browser bar in finance video, legacy clip and still derivatives'
+          git commit -m 'Apply exact cropped-still masks; restore unrelated and already-safe originals'
           git push origin HEAD:final-build-20261215
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: finance-privacy-inspection
-          path: privacy-qa
+          name: finance-final-inspection
+          path: privacy-final
           retention-days: 7
