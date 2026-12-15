@@ -54,7 +54,14 @@ const attachDiagnostics = page => {
 
 const testHomeInteractions = async page => {
   const failures = [];
-  if (!(await page.locator('.v2-hero a[href^="mailto:"]').first().count())) failures.push('Homepage booking mailto link missing');
+  if (!(await page.locator('.v2-hero a.primary[href="#book"]').count())) failures.push('Homepage main booking route missing');
+  const bookingChoices = page.locator('#book .lb-booking-choices a.lb-book-action[href^="mailto:"]');
+  if (await bookingChoices.count() !== 3) failures.push('Homepage must offer three dedicated booking inquiries');
+  for (let i=0;i<await bookingChoices.count();i++) {
+    const href=await bookingChoices.nth(i).getAttribute('href');
+    const params=new URL(href).searchParams;
+    if (!params.get('subject') || !params.get('body')) failures.push('Booking inquiry missing subject or body: '+i);
+  }
   if (!(await page.locator('a[href="casting-sheet.html"]').first().count())) failures.push('Homepage casting-sheet link missing');
   if (!(await page.locator('a[href="project-finance-explainer.html"]').first().count())) failures.push('Homepage finance explainer project link missing');
   if (!(await page.locator('.v2-live-current a[href="https://www.dirtysouthtrivia.com/"]').count())) failures.push('Homepage Dirty South Trivia live-work credit missing');
