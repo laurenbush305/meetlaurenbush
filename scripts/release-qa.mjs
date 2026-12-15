@@ -1,6 +1,7 @@
 import { chromium, webkit } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const site = (process.env.QA_SITE || 'https://meetlaurenbush.com').replace(/\/$/,'');
 const stage = process.env.QA_STAGE || 'public';
@@ -40,6 +41,10 @@ for(const [engine,browser,viewportList] of [['chromium',chrome,widths],['webkit'
     if(route==='/'&&(!state.metrics||!state.social))fail('Homepage hidden metric/social '+width+' '+engine);
     if(route==='/casting-sheet.html'&&(!state.creditStrip||!state.range||!state.thirdBrain||!state.brainPhoto))fail('Casting sections hidden '+width+' '+engine);
     if(route.startsWith('/project-')&&route!=='/project-live-hosting.html'&&(!state.factStrip||!state.notes))fail('Project fact strip/notes hidden '+route+' '+width+' '+engine);
+    if(route==='/project-finance-explainer.html'&&width<=430){
+      const bounds=await page.locator('.evidence-media video').evaluate(v=>{const r=v.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height,fit:getComputedStyle(v).objectFit,viewport:innerWidth}});
+      if(bounds.left<0||bounds.right>bounds.viewport+1||bounds.fit!=='contain'||bounds.width/bounds.height<1.65)fail('Finance phone video bounds '+JSON.stringify(bounds));
+    }
     if(engine==='chromium'&&[1440,768,390].includes(width))await page.screenshot({path:path.join(out,stage+'-'+width+'-'+safeName(route)+'.png'),fullPage:true,animations:'disabled'});
     if(engine==='chromium'&&[1440,390].includes(width)&&route in videoExpected){
       const video=page.locator('video').first();
@@ -71,7 +76,7 @@ for(const [engine,browser,viewportList] of [['chromium',chrome,widths],['webkit'
           const a=page.locator('a[href]').nth(link.i);
           if(link.href.startsWith('mailto:')){
             await page.evaluate(()=>{window.__clickedHref=null;document.addEventListener('click',function listener(e){const a=e.target.closest('a');if(a?.href.startsWith('mailto:')){e.preventDefault();window.__clickedHref=a.href;}},{once:true,capture:true})});
-            await a.click({timeout:4000});
+            await page.evaluate(()=>document.activeElement?.blur()); await a.click({timeout:4000});
             const actual=await page.evaluate(()=>window.__clickedHref);
             const parsed=new URL(link.href);
             entry.clicked=actual===link.url;
@@ -83,7 +88,7 @@ for(const [engine,browser,viewportList] of [['chromium',chrome,widths],['webkit'
             const internal=target.origin===new URL(site).origin||(stage==='candidate'&&target.hostname==='meetlaurenbush.com');
             // Use the real browser click; preserve the originating page for the next link.
             await page.evaluate(()=>{window.__clickedHref=null;document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a){e.preventDefault();window.__clickedHref=a.href;}},{once:true,capture:true})});
-            try{await a.click({timeout:4000});}catch(e){if(/skip to/i.test(link.text)){await a.focus();await page.keyboard.press('Enter');}else throw e;}
+            try{await page.evaluate(()=>document.activeElement?.blur()); await a.click({timeout:4000});}catch(e){if(/skip to/i.test(link.text)){await a.focus();await page.keyboard.press('Enter');}else throw e;}
             entry.clicked=(await page.evaluate(()=>window.__clickedHref))===link.url;
             if(!entry.clicked)fail('Link click failed '+route+' '+link.text);
             if(internal||stage==='public'){
@@ -116,7 +121,9 @@ for(const [engine,browser,viewportList] of [['chromium',chrome,widths],['webkit'
       await page.emulateMedia({media:'print'});
       const pdf=path.join(out,stage+'-'+safeName(route)+'-print.pdf');
       await page.pdf({path:pdf,format:'Letter',printBackground:true,preferCSSPageSize:true});
-      report.print.push({route,bytes:fs.statSync(pdf).size,button:route==='/talent-resume.html'?'passed':'not applicable',file:pdf});
+      const pages=Number(execFileSync('pdfinfo',[pdf],{encoding:'utf8'}).match(/^Pages:\s+(\d+)/m)?.[1]);
+      if(route==='/casting-sheet.html'&&(!Number.isInteger(pages)||pages<2||pages>3))fail('Casting PDF must be 2–3 Letter pages; got '+pages);
+      report.print.push({route,pages,bytes:fs.statSync(pdf).size,button:route==='/talent-resume.html'?'passed':'not applicable',file:pdf});
     }
    }catch(e){fail(engine+' '+route+' '+width+' '+String(e));}
    await page.close();
