@@ -1,0 +1,65 @@
+name: Assemble approved hosting film
+on:
+  push:
+    branches: [final-build-20261215]
+    paths: ['.github/workflows/dec15-assemble-media.yml']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: final-build-20261215
+          fetch-depth: 1
+      - name: Reassemble and verify approved web derivative
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(find .media-staging -name 'host.part*' | wc -l)" -eq 20
+          cat .media-staging/host.part* | base64 -d > assets/video/white-claw-zero-proof-host-web.mp4
+          echo '188346f58c0974891613d6e1e87b0c8fd8af74eaa0dc3d854be62a39ee325db1  assets/video/white-claw-zero-proof-host-web.mp4' | sha256sum -c -
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height -of json assets/video/white-claw-zero-proof-host-web.mp4
+          ffmpeg -v error -i assets/video/white-claw-zero-proof-host-web.mp4 -f null -
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('project-live-hosting.html')
+          s=p.read_text()
+          old='assets/video/host-full-r4.mp4'
+          assert old in s
+          s=s.replace(old,'assets/video/white-claw-zero-proof-host-web.mp4')
+          s=s.replace('7-second Honcho league-night microphone hosting preview. Branded event footage, not a Dirty South Trivia recording.','Life Beyond Play · Honcho × White Claw Zero Proof · 137-second original branded hosting film. Host / On-Camera Talent / Creator / Editor.')
+          s=s.replace('A short preview of Lauren’s Honcho league-night field hosting and sponsor storytelling.','A full episode of Life Beyond Play, featuring Lauren’s on-location hosting and sponsor storytelling for Honcho × White Claw Zero Proof.')
+          p.write_text(s)
+          p=Path('scripts/visual-qa.mjs')
+          s=p.read_text().replace(old,'assets/video/white-claw-zero-proof-host-web.mp4')
+          p.write_text(s)
+          PY
+          git rm -r .media-staging
+          git add assets/video/white-claw-zero-proof-host-web.mp4 project-live-hosting.html scripts/visual-qa.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Install checksum-verified full White Claw hosting film and remove transfer staging'
+          git push origin HEAD:final-build-20261215
+      - name: Inventory existing portfolio media
+        run: |
+          mkdir -p media-inspection
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,json
+          out=[]
+          for p in sorted(Path('assets').rglob('*')):
+              if p.is_file() and p.suffix.lower() in ['.mp4','.mov','.webm','.m4v']:
+                  r=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration,size:stream=codec_type,codec_name,width,height','-of','json',str(p)],capture_output=True,text=True)
+                  try: d=json.loads(r.stdout)
+                  except: d={'error':r.stderr}
+                  out.append({'path':str(p),**d})
+          Path('media-inspection/media.json').write_text(json.dumps(out,indent=2))
+          print(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-media-inventory
+          path: media-inspection
