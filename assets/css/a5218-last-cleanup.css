@@ -367,3 +367,18 @@
   letter-spacing:.02em!important;
   color:rgba(11,15,20,.68)!important;
 }
+
+/* Dec 15 review: these overrides must come after the legacy mobile hiding rules. */
+.cast58 .credit-strip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.cast58 .range-section,.project-file .project-notes,.cast58 .operator-proof article:nth-child(3){display:block!important}
+.project-file .project-ledger{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;background:#eef1f5!important;color:#08111f!important}
+.project-file .project-ledger strong,.project-file .project-ledger span{color:#08111f!important}
+.project-file .proof-note{display:block!important;color:#374860!important}
+.home-v2 .v2-work-card[href="project-live-hosting.html"] .v2-work-media img,.home-v2 .v2-work-card[href="#civic-storytelling"] .v2-work-media img{object-fit:contain!important;background:#08111f}
+.home-v2 .v2-hero-visual img{object-position:30% 30%!important}
+@media(max-width:900px){
+ .project-file .project-ledger{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cast58 .credit-strip{grid-template-columns:1fr!important}
+ .home-v2 .v2-hero-visual{min-height:0!important;aspect-ratio:4/5!important}
+ .home-v2 .v2-hero-visual img{object-fit:contain!important}
+}
