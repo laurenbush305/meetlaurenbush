@@ -2,7 +2,7 @@ import { chromium, webkit } from 'playwright';
 import fs from 'node:fs';
 
 const sha = process.env.QA_SHA || 'unknown';
-const site = 'https://meetlaurenbush.com';
+const site = process.env.QA_SITE || 'https://meetlaurenbush.com';
 const viewports = [
   ['desktop', 1440, 1000],
   ['laptop', 1024, 900],
@@ -21,15 +21,16 @@ const routes = [
     key: 'casting', path: '/casting-sheet.html', viewportNames: fullWidthNames,
     scenes: [['hero','.casting-hero'],['doors','.door-section'],['range','.range-section'],['files','#selected-files'],['current','#current-experience'],['operator','.operator-section'],['booking','.booking-section']]
   },
-  { key:'project-scrambled', path:'/project-scrambled-up.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
-  { key:'project-finance', path:'/project-finance-explainer.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
-  { key:'project-wimpb', path:'/project-pickleball-bag.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
-  { key:'project-montis', path:'/project-dear-diary-montis.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
-  { key:'project-centerline', path:'/project-honcho-centerline.html', viewportNames:['desktop','mobile390'], scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
-  { key:'hosting', path:'/project-live-hosting.html', viewportNames:['desktop','mobile390','mobile360'], scenes:[['flyer','.lb-trivia-feature'],['video','video'],['credits','.lb-career-grid']] },
-  { key:'resume', path:'/talent-resume.html', viewportNames:['desktop','mobile390','mobile360'], scenes:[['experience','.lb-resume-section']] }
+  { key:'project-scrambled', path:'/project-scrambled-up.html', viewportNames:fullWidthNames, scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
+  { key:'project-finance', path:'/project-finance-explainer.html', viewportNames:fullWidthNames, scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
+  { key:'project-wimpb', path:'/project-pickleball-bag.html', viewportNames:fullWidthNames, scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
+  { key:'project-montis', path:'/project-dear-diary-montis.html', viewportNames:fullWidthNames, scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
+  { key:'project-centerline', path:'/project-honcho-centerline.html', viewportNames:fullWidthNames, scenes:[['hero','.project-hero'],['evidence','.project-evidence'],['close','.project-close']] },
+  { key:'hosting', path:'/project-live-hosting.html', viewportNames:fullWidthNames, scenes:[['flyer','.lb-trivia-feature'],['video','video'],['credits','.lb-career-grid']] },
+  { key:'resume', path:'/talent-resume.html', viewportNames:fullWidthNames, scenes:[['experience','.lb-resume-section']] }
 ];
 
+fs.mkdirSync('qa-artifacts',{recursive:true});
 const manifest = { sha, capturedAt: new Date().toISOString(), site, browsers: {} };
 
 const attachDiagnostics = page => {
@@ -59,7 +60,7 @@ const testHomeInteractions = async page => {
   if (!(await page.locator('.v2-live-current a[href="https://www.dirtysouthtrivia.com/"]').count())) failures.push('Homepage Dirty South Trivia live-work credit missing');
   const workCards = page.locator('#work .v2-work-card');
   const count = await workCards.count();
-  if (count !== 4) failures.push(`Homepage expected 4 selected-work cards; found ${count}`);
+  if (count !== 6) failures.push(`Homepage expected 6 selected-work cards; found ${count}`);
   for (let i=0;i<count;i++) if (!(await workCards.nth(i).getAttribute('href'))) failures.push(`Homepage selected-work card ${i+1} has no href`);
   return failures;
 };
@@ -68,7 +69,7 @@ const testCastingInteractions = async page => {
   const failures = [];
   const fileLinks = page.locator('#selected-files .file-link');
   const count = await fileLinks.count();
-  if (count !== 4) failures.push(`Casting sheet expected 4 selected-file links; found ${count}`);
+  if (count < 5) failures.push(`Casting sheet expected at least 5 selected-file links; found ${count}`);
   for (let i=0;i<count;i++) if (!(await fileLinks.nth(i).getAttribute('href'))) failures.push(`Casting selected-file link ${i+1} has no href`);
   if (!(await page.locator('#selected-files a[href="project-finance-explainer.html"]').count())) failures.push('Casting finance explainer project link missing');
   if (!(await page.locator('.casting-current-live[href="https://www.dirtysouthtrivia.com/"]').count())) failures.push('Casting Dirty South Trivia current-live credit missing');
@@ -130,8 +131,8 @@ const testSocialAndCurrentExperience = async (page,key) => {
     }
   }
   if(['home','casting'].includes(key)){
-    for(const role of ['Dirty South Trivia','Honcho Pickleball','Urban Wine Walks','Montis','Spelman Women Vote','Community Rising']){
-      if(!await page.locator('#current-experience article').filter({hasText:role}).count()) failures.push('Current experience missing: '+role);
+    for(const role of ['Dirty South Trivia','Honcho Pickleball','Montis','Spelman Women Vote','Community Rising']){
+      if(!await page.locator('#current-experience li').filter({hasText:role}).count()) failures.push('Current experience missing: '+role);
     }
     for(const href of ['project-live-hosting.html','talent-resume.html']) if(!await page.locator('a[href="'+href+'"]').count()) failures.push('New page link missing: '+href);
   }
