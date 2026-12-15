@@ -2,7 +2,7 @@ name: Inspect finance phone and casting print
 on:
   push:
     branches: [final-build-20261215]
-    paths: ['.github/workflows/finance-privacy.yml','assets/css/a5218-last-cleanup.css']
+    paths: ['.github/workflows/finance-privacy.yml','assets/css/a5218-last-cleanup.css','casting-sheet.html']
 permissions:
   contents: read
 jobs:
