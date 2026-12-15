@@ -1,7 +1,7 @@
 name: Portfolio release acceptance
 on:
   push:
-    branches: [main]
+    branches: [main, final-build-20261215]
     paths:
       - 'index.html'
       - '*.html'
@@ -46,14 +46,14 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$QA_STAGE" = public ]; then
-            for f in index.html casting-sheet.html talent-resume.html project-*.html assets/video/{white-claw-zero-proof-host-web,finance-explainer-web,montis-full-web}.mp4; do
+            for f in index.html casting-sheet.html talent-resume.html project-*.html assets/video/{white-claw-zero-proof-host-web,finance-explainer-web,montis-full-web,explain-finance}.mp4 assets/img/a5103/finance-intelligence-{360,640}.jpg assets/img/a55/finance-{intelligence,lauren-crop,chart-crop}.jpg assets/img/a56/finance-chart-transmission.jpg assets/img/finance-poster.jpg assets/css/a5218-last-cleanup.css; do
               curl -fsSL --retry 3 --max-time 60 "$QA_SITE/$f?release=$GITHUB_SHA" -o /tmp/live-compare
               cmp "$f" /tmp/live-compare
             done
           fi
           test ! -d .media-staging
           test "$(sha256sum assets/video/white-claw-zero-proof-host-web.mp4 | cut -d' ' -f1)" = 188346f58c0974891613d6e1e87b0c8fd8af74eaa0dc3d854be62a39ee325db1
-          test "$(sha256sum assets/video/finance-explainer-web.mp4 | cut -d' ' -f1)" = b687f5aff1721ed408e05443bfae6af6f68c381efd8969c755224c7ac45bca9e
+          test "$(sha256sum assets/video/finance-explainer-web.mp4 | cut -d' ' -f1)" = be8170d0b993f8bbf7cd9cb203ab5738057bee30e51f013643290c01e2887845
           test "$(sha256sum assets/video/montis-full-web.mp4 | cut -d' ' -f1)" = a8a00905c4bc1ecdbc01d232ced212422d592c6503e8777761985ed56e72d23c
       - name: Real browser release acceptance
         env:
