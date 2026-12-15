@@ -223,7 +223,7 @@
   border-top:1px solid rgba(8,17,31,.18)!important;
   border-bottom:0!important;
 }
-.v2-stat:nth-child(3){display:none!important}
+
 .v2-stat strong{
   display:block!important;
   margin-bottom:12px!important;
@@ -254,9 +254,7 @@
 }
 
 /* CASTING SHEET: fewer rooms, less proof-of-proof */
-.cast58 .casting-number,
-.cast58 .range-section,
-.cast58 .credit-strip{
+.cast58 .casting-number{
   display:none!important;
 }
 .cast58 .casting-hero,
@@ -378,18 +376,14 @@
 .cast58 .operator-wrap{
   grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;
 }
-.cast58 .operator-proof article:nth-child(3){
-  display:none!important;
-}
+
 .cast58 .booking-section{
   padding-top:100px!important;
   padding-bottom:100px!important;
 }
 
 /* PROJECT PAGES: magazine feature, not component stack */
-.project-file .project-notes{
-  display:none!important;
-}
+
 .project-file .project-hero{
   min-height:760px!important;
   grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
@@ -512,3 +506,30 @@
     padding-bottom:72px!important;
   }
 }
+
+/* Final review: restore useful content, readable facts, and natural media framing. */
+.home-v2 .lb-social-hero, .home-v2 .lb-social-hero a{color:#f4f1ea!important}
+.home-v2 .v2-depth-stats .v2-stat:nth-child(3){display:block!important}
+.cast58 .range-section,.cast58 .credit-strip,.cast58 .operator-proof article:nth-child(3),.project-file .project-notes{display:revert!important}
+.project-file .project-ledger{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;color:#08111f!important}
+.project-file .project-ledger span,.project-file .project-ledger strong{color:#08111f!important}
+.cast58 .operator-photo{min-height:0!important;opacity:1!important;visibility:visible!important}
+.cast58 .operator-photo img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important;opacity:1!important;visibility:visible!important}
+.home-v2 .v2-live{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;min-height:0!important;align-items:start!important}
+.home-v2 .v2-live-photo{position:relative!important;inset:auto!important;min-height:0!important;align-self:start!important}
+.home-v2 .v2-live-photo picture,.home-v2 .v2-live-photo img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important;position:relative!important;inset:auto!important}
+.home-v2 .v2-live-photo:after{display:none!important}
+.home-v2 .v2-live-copy{min-height:0!important;max-width:none!important;padding:clamp(28px,5vw,72px)!important}
+.home-v2 .v2-work-card[href="project-live-hosting.html"]{grid-column:1 / 8!important}
+.home-v2 .v2-work-card[href="#civic-storytelling"]{grid-column:8 / 13!important}
+.home-v2 .v2-work-card[href="project-live-hosting.html"] .v2-work-media,.home-v2 .v2-work-card[href="#civic-storytelling"] .v2-work-media{aspect-ratio:4/3!important}
+.home-v2 .v2-work-card[href="project-finance-explainer.html"] .v2-work-media img{object-fit:contain!important;background:#08111f}
+.project-file .evidence-media video{object-fit:contain!important;background:#08111f}
+.lb-credit-list{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.lb-credit-list li{padding:14px 0;border-top:1px solid #b7b9be;line-height:1.5}
+@media(max-width:900px){
+  .home-v2 .v2-live{grid-template-columns:1fr!important}
+  .home-v2 .v2-work-card[href="project-live-hosting.html"],.home-v2 .v2-work-card[href="#civic-storytelling"]{grid-column:auto!important}
+  .project-file .project-ledger{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){.lb-credit-list{grid-template-columns:1fr}}
