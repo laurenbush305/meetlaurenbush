@@ -11,7 +11,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Lauren Bush">
 <meta property="og:title" content="Lauren Bush | Host &amp; Civic Facilitator | Community Organizer | Educational Presenter"><meta property="og:description" content="Book Lauren Bush to host your event, panel, workshop or trivia night. In person in Atlanta, on video everywhere, and she travels."><meta property="og:url" content="https://meetlaurenbush.com/">
 <meta property="og:image" content="https://meetlaurenbush.com/assets/img/og-card.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261221">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261221b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -72,14 +72,15 @@
 <section id="book"><div class="wrap book-grid">
 <div class="book-side"><h2>Tell me about <span class="it">your room.</span></h2><p class="body">Who’s coming, when, and what you want them talking about on the drive home. I’ll tell you if I’m free and what it would cost.</p>
 <p class="email-fallback">Rather just email? <a href="mailto:laurenbush305@gmail.com?subject=Booking%20Lauren%20Bush">laurenbush305@gmail.com</a></p></div>
-<form id="inquiry" novalidate>
+<form id="inquiry" data-key="" novalidate>
+<input type="checkbox" name="botcheck" id="f-bot" tabindex="-1" aria-hidden="true" hidden>
 <div class="f-row"><div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div><div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div></div>
 <div class="f-row"><div class="field"><label for="f-format">What do you need?</label><select id="f-format" name="format"><option>Live hosting / emcee</option><option>Panel moderation</option><option>Virtual event / webinar</option><option>Workshop / training</option><option>Educational video presenting</option><option>Civic / community facilitation</option><option>Brand activation / creator film</option><option>Trivia / game night</option><option>Something else</option></select></div>
 <div class="field"><label for="f-date">Date, if you have one</label><input id="f-date" name="date" type="date"></div></div>
 <div class="f-row"><div class="field"><label for="f-where">Where</label><input id="f-where" name="where" placeholder="City, or virtual"></div>
 <div class="field"><label for="f-budget">Budget</label><select id="f-budget" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 or more</option></select></div></div>
 <div class="field"><label for="f-details">Tell me more</label><textarea id="f-details" name="details" placeholder="Who’s in the room, and about how many?"></textarea></div>
-<button class="btn btn-pink submit" type="submit">Write my email</button>
+<button class="btn btn-pink submit" id="f-send" type="submit">Write my email</button>
 <p class="form-note" id="formNote" role="status">This opens your email app with everything filled in. You press send.</p>
 </form></div></section>
 </main>
@@ -95,13 +96,36 @@ var burger=document.getElementById('burger'),mobileNav=document.getElementById('
 burger.addEventListener('click',function(){var o=mobileNav.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false')});
 mobileNav.addEventListener('click',function(e){if(e.target.tagName==='A'){mobileNav.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
 document.querySelectorAll('[data-format]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('f-format').value=a.dataset.format})});
-document.getElementById('inquiry').addEventListener('submit',function(e){
+// Paste the Web3Forms access key into data-key on the form to send straight from the page.
+// With no key, or if sending fails, the visitor's own email app opens with everything filled in.
+var inquiry=document.getElementById('inquiry'),formNote=document.getElementById('formNote'),sendBtn=document.getElementById('f-send'),formKey=inquiry.dataset.key;
+if(formKey){sendBtn.textContent='Send it to me';formNote.textContent='I’ll write you back within two business days.'}
+inquiry.addEventListener('submit',function(e){
   e.preventDefault();
-  var v=function(id){return document.getElementById(id).value.trim()},note=document.getElementById('formNote');
-  if(!v('f-name')||!/^\S+@\S+\.\S+$/.test(v('f-email'))){note.textContent='Add your name and a working email so I can write you back.';note.style.color='var(--pink-deep)';document.getElementById(v('f-name')?'f-email':'f-name').focus();return}
-  note.style.color='';note.textContent='Opening your email app. Press send when it looks right.';
+  var v=function(id){return document.getElementById(id).value.trim()};
+  if(!v('f-name')||!/^\S+@\S+\.\S+$/.test(v('f-email'))){formNote.textContent='Add your name and a working email so I can write you back.';formNote.style.color='var(--pink-deep)';document.getElementById(v('f-name')?'f-email':'f-name').focus();return}
+  formNote.style.color='';
+  var subject='Booking: '+v('f-format')+(v('f-date')?', '+v('f-date'):'');
   var L=['Hi Lauren,','','I’d like to check a date with you.','','Name: '+v('f-name'),'Email: '+v('f-email'),'What I need: '+v('f-format'),'Date: '+(v('f-date')||'Not set yet'),'Where: '+(v('f-where')||'Not set yet'),'Budget: '+v('f-budget'),'','More about it:',v('f-details')||'I’ll fill you in.'];
-  window.location.href='mailto:laurenbush305@gmail.com?subject='+encodeURIComponent('Booking: '+v('f-format')+(v('f-date')?', '+v('f-date'):''))+'&body='+encodeURIComponent(L.join('\n'));
+  var mail='mailto:laurenbush305@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(L.join('\n'));
+  if(!formKey){formNote.textContent='Opening your email app. Press send when it looks right.';window.location.href=mail;return}
+  if(sendBtn.disabled)return;
+  sendBtn.disabled=true;sendBtn.textContent='Sending…';formNote.textContent='';
+  var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},15000);
+  fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:formKey,subject:subject,from_name:'meetlaurenbush.com',name:v('f-name'),email:v('f-email'),'What they need':v('f-format'),'Date':v('f-date')||'Not set yet','Where':v('f-where')||'Not set yet','Budget':v('f-budget'),message:v('f-details')||'(left blank)',botcheck:document.getElementById('f-bot').checked})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok||!d.success)throw Error()})})
+  .then(function(){
+    var done=document.createElement('div');done.className='sent';done.tabIndex=-1;done.setAttribute('role','status');
+    var h=document.createElement('h3'),p=document.createElement('p');
+    h.textContent='Got it.';p.textContent='I’ll write you back at '+v('f-email')+' within two business days.';
+    done.append(h,p);inquiry.replaceWith(done);done.focus();
+  })
+  .catch(function(){
+    sendBtn.disabled=false;sendBtn.textContent='Try again';
+    var a=document.createElement('a');a.href=mail;a.textContent='send it from your own email';
+    formNote.replaceChildren('That didn’t go through, and that’s on my end. Try again, or ',a,'. It’s all filled in.');
+  })
+  .finally(function(){clearTimeout(timer)});
 });
 </script>
 </body>
