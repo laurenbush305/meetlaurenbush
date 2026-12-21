@@ -42,3 +42,10 @@ footer:has(>.lb-social-links){padding-left:28px!important;padding-right:28px!imp
   .topbar nav a{font-size:11px!important;letter-spacing:0!important}
   .topbar .nav-book{padding-left:12px!important;padding-right:12px!important}
 }
+@media(max-width:400px){
+  html body .topbar{padding-left:14px!important;padding-right:14px!important}
+  html body .topbar nav{gap:8px!important}
+  html body .topbar nav a[href]{font-size:10.5px!important;letter-spacing:-.02em!important;padding-left:0!important;padding-right:0!important}
+  html body .topbar nav a.nav-book[href]{padding-left:9px!important;padding-right:9px!important}
+}
+@media(max-width:340px){html body .topbar .brand i{display:none!important}}
