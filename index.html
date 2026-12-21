@@ -4,744 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lauren Bush | Host &amp; Civic Facilitator | Community Organizer | Educational Presenter</title>
-<meta name="description" content="Book Lauren Bush: Host & Civic Facilitator | Community Organizer | Educational Presenter. Now booking 2027: Atlanta, virtual everywhere, and open to travel for the right room.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme:light;
-  --bg:#ffffff;
-  --aqua-wash:#e3f7fb;
-  --aqua:#00b8d9;
-  --aqua-deep:#007a99;
-  --pink:#e91e63;
-  --pink-deep:#c2185b;
-  --pink-wash:#fff0f6;
-  --black:#0a0a0a;
-  --ink:#14181b;
-  --soft:#3d474e;
-  --muted:#66737c;
-  --line:#dce9ec;
-  --serif:"Cormorant Garamond",Georgia,serif;
-  --sans:"Archivo",-apple-system,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(22px,5vw,48px)}
-::selection{background:var(--pink);color:#fff}
-
-/* ---------- nav: the one black broadcast note up top ---------- */
-header{position:sticky;top:0;z-index:50;background:var(--black);color:#fff}
-.bar{display:flex;align-items:center;gap:32px;height:68px}
-.wordmark{font-weight:900;letter-spacing:.12em;font-size:15px;text-decoration:none;white-space:nowrap}
-.wordmark em{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:0;font-size:24px;color:#5fe3f2}
-.wordmark i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-left:4px}
-nav.main{display:flex;gap:4px;margin-left:auto}
-nav.main a{text-decoration:none;font-size:14.5px;font-weight:600;color:#d7dee2;padding:10px 14px;border-radius:999px;transition:color .18s,background .18s}
-nav.main a:hover{color:#fff;background:rgba(255,255,255,.1)}
-.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15.5px;padding:15px 30px;border-radius:999px;border:2px solid transparent;cursor:pointer;font-family:var(--sans);transition:background .18s,color .18s,border-color .18s}
-.btn-pink{background:var(--pink);color:#fff}
-.btn-pink:hover{background:var(--black);color:#fff}
-.btn-outline{background:#fff;border-color:var(--black);color:var(--black)}
-.btn-outline:hover{border-color:var(--aqua-deep);color:var(--aqua-deep)}
-.btn-book{padding:11px 24px;font-size:14.5px;white-space:nowrap}
-.btn-book:hover{background:#fff;color:var(--black)}
-.burger{display:none;margin-left:auto;background:transparent;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;width:46px;height:46px;cursor:pointer}
-.burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:#fff;margin:4px auto}
-.mobile-nav{display:none;border-top:1px solid rgba(255,255,255,.15);padding:8px clamp(22px,5vw,48px) 20px;background:var(--black)}
-.mobile-nav a{display:block;padding:14px 2px;text-decoration:none;font-weight:700;font-size:18px;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
-.mobile-nav a:last-child{border-bottom:0;color:#ff8fb8}
-.mobile-nav.open{display:block}
-
-/* ---------- hero ---------- */
-.hero{padding:clamp(64px,9vw,120px) 0 clamp(72px,9vw,124px)}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(44px,7vw,96px);align-items:center}
-.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua-deep)}
-.eyebrow b{color:var(--pink-deep)}
-h1{font-size:clamp(52px,7.2vw,92px);line-height:1.02;letter-spacing:-.025em;font-weight:900;margin:26px 0 28px}
-h1 .room{display:block;font-size:.62em;font-weight:800;letter-spacing:-.02em;margin-top:14px}
-h1 .love{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--pink-deep);font-size:1.14em;letter-spacing:0}
-.lede{font-size:clamp(18px,2vw,20.5px);line-height:1.68;color:var(--soft);max-width:32em}
-.lede strong{color:var(--ink)}
-.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:38px 0 26px}
-.avail{font-size:14.5px;font-weight:600;color:var(--muted)}
-.avail b{color:var(--pink-deep)}
-.avail .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:1px}
-.watch{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
-.watch .watch-label{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.watch-links{display:flex;flex-wrap:wrap;gap:12px}
-.watch-link{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:15px;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:11px 20px 11px 12px;transition:border-color .18s,background .18s,color .18s}
-.watch-link .play{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;flex:none;transition:background .18s}
-.watch-link .play svg{width:11px;height:11px;margin-left:2px}
-.watch-link small{font-weight:500;color:var(--muted)}
-.watch-link:hover,.watch-link:focus-visible{border-color:var(--aqua-deep);background:var(--aqua-wash)}
-.watch-link:hover .play,.watch-link:focus-visible .play{background:var(--aqua-deep)}
-.hero-photo{justify-self:end;width:min(100%,480px)}
-.hero-photo .frame{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--aqua-wash)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:64% 14%}
-.hero-photo figcaption{margin-top:18px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:16px}
-.hero-photo figcaption b{color:var(--ink)}
-.hero-photo figcaption .place{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--aqua-deep)}
-
-/* ---------- sections, shared ---------- */
-section{padding:clamp(80px,10vw,132px) 0}
-.sec-head{max-width:44em;margin-bottom:clamp(48px,6vw,72px)}
-.sec-label{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--pink-deep);margin-bottom:20px}
-h2{font-size:clamp(36px,4.8vw,58px);line-height:1.08;letter-spacing:-.022em;font-weight:900}
-h2 .it{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--aqua-deep);font-size:1.08em}
-.sec-head p.intro{margin-top:22px;font-size:18px;line-height:1.68;color:var(--soft);max-width:36em}
-
-/* ---------- three hiring paths ---------- */
-.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,48px)}
-.path{border-top:3px solid var(--aqua);padding-top:32px;display:flex;flex-direction:column}
-.path:nth-child(2){border-top-color:var(--pink)}
-.path:nth-child(3){border-top-color:var(--black)}
-.path .no{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.path h3{font-size:28px;letter-spacing:-.018em;line-height:1.15;font-weight:900;margin:14px 0 14px}
-.path .desc{color:var(--soft);font-size:16.5px;line-height:1.66}
-.path ul{list-style:none;margin:24px 0 32px}
-.path li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;font-weight:600;color:var(--ink)}
-.path li:first-child{border-top:1px solid var(--line)}
-.path .go{margin-top:auto;align-self:flex-start;font-weight:800;font-size:15.5px;text-decoration:none;color:var(--pink-deep);border-bottom:2.5px solid var(--pink);padding-bottom:3px;transition:color .18s,border-color .18s}
-.path .go:hover{color:var(--aqua-deep);border-color:var(--aqua)}
-
-/* ---------- proof strip ---------- */
-.proof{background:var(--aqua-wash);padding:clamp(56px,7vw,84px) 0}
-.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,4vw,52px)}
-.proof-item .num{font-size:clamp(40px,4.4vw,58px);font-weight:900;letter-spacing:-.025em;line-height:1;color:var(--black)}
-.proof-item .num em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--pink-deep);font-size:1.05em}
-.proof-item p{margin-top:14px;font-size:15px;line-height:1.62;color:var(--soft)}
-.proof-item p b{color:var(--ink)}
-
-/* ---------- work ---------- */
-.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(52px,6vw,76px) clamp(32px,5vw,64px)}
-.work-item .ph{border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:var(--aqua-wash)}
-.work-item img{width:100%;height:100%;object-fit:cover}
-.work-item .meta{display:flex;justify-content:space-between;gap:16px;margin:24px 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.work-item .meta .cat{color:var(--aqua-deep)}
-.work-item .meta .yr{color:var(--muted)}
-.work-item h3{font-size:27px;letter-spacing:-.018em;line-height:1.18;font-weight:900}
-.work-item h3 a{text-decoration:none;transition:color .18s}
-.work-item h3 a:hover{color:var(--pink-deep)}
-.work-item p{color:var(--soft);margin-top:12px;max-width:34em;line-height:1.66}
-.work-item .role{margin-top:16px;font-size:14px;font-weight:700;color:var(--ink)}
-.work-item .role span{color:var(--muted);font-weight:500}
-.work-item .outcome{margin-top:14px;padding:14px 18px;background:var(--aqua-wash);border-radius:14px;font-size:15px;color:var(--soft)}
-.work-item .outcome b{color:var(--ink)}
-.work-item .quote{margin-top:14px;padding:16px 20px;background:var(--pink-wash);border-radius:14px}
-.work-item .quote blockquote{font-family:var(--serif);font-style:italic;font-weight:600;font-size:26px;line-height:1.25;color:var(--pink-deep)}
-.work-item .quote figcaption{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--muted)}
-
-/* ---------- civic ---------- */
-#civic{background:var(--pink-wash)}
-.civic-row{display:grid;grid-template-columns:1fr 1.5fr auto;gap:clamp(20px,4vw,56px);padding:36px 0;border-top:1px solid #f3c9da;align-items:baseline}
-.civic-row:last-of-type{border-bottom:1px solid #f3c9da}
-.civic-row h3{font-size:clamp(22px,2.6vw,29px);letter-spacing:-.015em;font-weight:900;line-height:1.2}
-.civic-row p{color:var(--soft);max-width:38em;line-height:1.66}
-.civic-row .when{font-family:var(--serif);font-style:italic;font-weight:600;font-size:24px;color:var(--pink-deep);white-space:nowrap}
-
-/* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(44px,7vw,96px);align-items:center}
-.about-photo .frame{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--pink-wash)}
-.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.about-copy p.body{color:var(--soft);font-size:18px;line-height:1.72;margin-top:24px;max-width:36em}
-.about-copy p.body strong{color:var(--ink)}
-.creds{margin-top:40px;border-top:1px solid var(--line)}
-.creds li{list-style:none;display:flex;justify-content:space-between;gap:28px;padding:17px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.creds li b{font-weight:800}
-.creds li span{color:var(--muted);text-align:right}
-.haus-line{margin-top:32px;font-size:15.5px;color:var(--soft)}
-.haus-line a{font-weight:800;color:var(--aqua-deep);text-decoration-color:var(--aqua);text-decoration-thickness:2px;text-underline-offset:4px}
-
-/* ---------- trust quotes ---------- */
-.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px)}
-.trust-item{border-top:3px solid var(--aqua);padding-top:32px}
-.trust-item:nth-child(2){border-top-color:var(--pink)}
-.trust-item blockquote{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(27px,3vw,36px);line-height:1.28;letter-spacing:-.01em;color:var(--ink)}
-.trust-item figcaption{margin-top:22px;font-size:15px;line-height:1.55;color:var(--muted)}
-.trust-item figcaption b{display:block;font-size:16px;color:var(--ink)}
-
-/* ---------- FAQ ---------- */
-#faq{padding-top:0}
-.faq-list{max-width:860px;border-top:1px solid var(--line)}
-.faq-list details{border-bottom:1px solid var(--line)}
-.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 4px;font-size:clamp(18px,2.2vw,21px);font-weight:800;letter-spacing:-.012em;transition:color .18s}
-.faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary::after{content:"+";font-size:26px;font-weight:600;color:var(--pink-deep);flex:none;transition:transform .2s ease,color .18s}
-.faq-list details[open] summary::after{transform:rotate(45deg);color:var(--aqua-deep)}
-.faq-list summary:hover,.faq-list summary:focus-visible{color:var(--pink-deep)}
-.faq-list .answer{padding:0 4px 28px;color:var(--soft);line-height:1.7;max-width:44em}
-.faq-list .answer a{font-weight:800;color:var(--aqua-deep);text-decoration-color:var(--aqua);text-decoration-thickness:2px;text-underline-offset:4px}
-.faq-list .answer a:hover{color:var(--pink-deep);text-decoration-color:var(--pink)}
-
-/* ---------- booking: black broadcast close ---------- */
-#book{background:var(--black);color:#fff}
-#book .sec-label{color:#ff8fb8}
-#book h2 .it{color:#5fe3f2}
-.book-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(48px,7vw,96px)}
-.book-side p.body{color:#cfd8dc;font-size:18px;line-height:1.72;max-width:30em;margin-top:24px}
-.book-facts{margin-top:40px;border-top:1px solid rgba(255,255,255,.18)}
-.book-facts li{list-style:none;display:flex;justify-content:space-between;gap:28px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15.5px}
-.book-facts span{color:#9fb0b8}
-.book-facts b{text-align:right}
-.email-fallback{margin-top:32px;font-size:15.5px;color:#cfd8dc}
-.email-fallback a{color:#fff;font-weight:800;text-decoration-color:var(--pink);text-decoration-thickness:2.5px;text-underline-offset:4px}
-form{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(28px,4vw,44px)}
-form h3{font-size:24px;letter-spacing:-.015em;font-weight:900}
-form h3 .it{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--pink-deep);font-size:1.15em}
-form .sub{color:var(--muted);font-size:14.5px;margin:8px 0 28px}
-.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
-.type-btn{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:15px 14px;font-family:var(--sans);font-weight:800;font-size:14.5px;line-height:1.32;cursor:pointer;text-align:left;min-height:66px;color:var(--ink);transition:border-color .18s,background .18s}
-.type-btn small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:4px}
-.type-btn:hover{border-color:var(--aqua-deep)}
-.type-btn[aria-pressed="true"]{border-color:var(--pink);background:var(--pink-wash)}
-.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{margin-bottom:16px}
-label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
-input,select,textarea{width:100%;font-family:var(--sans);font-size:16px;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .15s}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--aqua-wash);outline-offset:1px;border-color:var(--aqua-deep)}
-textarea{resize:vertical;min-height:104px}
-::placeholder{color:var(--muted);opacity:.85}
-.submit{width:100%;justify-content:center;font-size:17px;padding:18px}
-.submit:hover{background:var(--aqua-deep)}
-.form-note{margin-top:15px;font-size:13.5px;color:var(--muted);text-align:center}
-
-footer{background:var(--black);color:#9fb0b8;padding:8px 0 52px;font-size:14px}
-.foot{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.18);padding-top:36px}
-footer .wordmark{color:#fff}
-footer nav a{color:#cfd8dc;text-decoration:none;padding:10px;display:inline-block;font-weight:600;border-radius:999px}
-footer nav a:hover{color:#ff8fb8}
-footer .signoff{font-family:var(--serif);font-style:italic;font-size:20px;color:#5fe3f2}
-
-/* ---------- hover / focus color signals: aqua + hot pink, kept calm ---------- */
-a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
-nav.main a{position:relative}
-nav.main a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2.5px;border-radius:2px;background:linear-gradient(90deg,var(--aqua),#5fe3f2);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
-nav.main a:hover,nav.main a:focus-visible{color:#ff8fb8;background:rgba(233,30,99,.16)}
-nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
-.mobile-nav a{transition:color .18s}
-.mobile-nav a:hover,.mobile-nav a:focus-visible{color:#ff8fb8;text-decoration:underline;text-decoration-color:var(--aqua);text-decoration-thickness:2.5px;text-underline-offset:7px}
-.wordmark em{transition:color .18s}
-.wordmark:hover em,.wordmark:focus-visible em{color:#ff8fb8}
-.btn-outline:hover{background:var(--black);border-color:var(--black);color:#fff;box-shadow:inset 0 -3px 0 var(--aqua)}
-.btn-pink:hover{box-shadow:inset 0 -3px 0 #5fe3f2}
-.btn-book:hover{color:var(--pink-deep)}
-.hero-photo .frame,.about-photo .frame{position:relative;transition:box-shadow .25s ease}
-.hero-photo .frame::after,.about-photo .frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--aqua),var(--pink))}
-.hero-photo:hover .frame,.about-photo:hover .frame{box-shadow:0 0 0 3px rgba(0,184,217,.55),0 20px 44px rgba(233,30,99,.16)}
-.path{transition:border-top-color .22s ease}
-.path h3,.path .no{transition:color .22s ease}
-.path:hover{border-top-color:var(--pink)}
-.path:nth-child(2):hover{border-top-color:var(--aqua)}
-.path:hover h3{color:var(--pink-deep)}
-.path:hover .no{color:var(--aqua-deep)}
-.proof-item .num{transition:color .22s ease}
-.proof-item:hover .num{color:var(--pink-deep)}
-.work-item .ph{position:relative;transition:box-shadow .25s ease}
-.work-item .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--aqua),var(--pink));transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
-.work-item:hover .ph,.work-item:focus-within .ph{box-shadow:0 0 0 3px rgba(0,184,217,.5),0 18px 40px rgba(233,30,99,.14)}
-.work-item:hover .ph::after,.work-item:focus-within .ph::after{transform:scaleX(1)}
-.work-item:hover h3 a{color:var(--pink-deep)}
-.civic-row h3,.civic-row .when{transition:color .22s ease}
-.civic-row:hover h3{color:var(--pink-deep)}
-.civic-row:hover .when{color:var(--aqua-deep)}
-.type-btn:hover{border-color:var(--pink);background:var(--pink-wash)}
-.haus-line a:hover{color:var(--pink-deep);text-decoration-color:var(--pink)}
-.email-fallback a:hover{color:#ff8fb8}
-footer nav a:hover{text-decoration:underline;text-decoration-color:var(--aqua);text-decoration-thickness:2.5px;text-underline-offset:6px}
-@media (prefers-reduced-motion:reduce){
-  nav.main a::after,.work-item .ph::after,.hero-photo .frame,.about-photo .frame,.work-item .ph{transition:none}
-}
-
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{header{position:static}.burger,.mobile-nav{display:none!important}}
-
-@media (max-width:1020px){
-  .paths{grid-template-columns:1fr;max-width:600px}
-}
-@media (max-width:960px){
-  nav.main{display:none}
-  .burger{display:block}
-  .bar .btn-book{display:none}
-  .hero-grid{grid-template-columns:1fr}
-  .hero-photo{justify-self:start;max-width:480px}
-  .proof-grid{grid-template-columns:1fr 1fr}
-  .work-grid{grid-template-columns:1fr}
-  .civic-row{grid-template-columns:1fr;gap:8px}
-  .about-grid,.book-grid,.trust-grid{grid-template-columns:1fr}
-  .about-photo{max-width:440px}
-}
-@media (max-width:560px){
-  .types{grid-template-columns:1fr}
-  .type-btn{min-height:0}
-  .f-row{grid-template-columns:1fr}
-  .proof-grid{grid-template-columns:1fr}
-  .creds li,.book-facts li{flex-direction:column;gap:2px}
-  .creds li span,.book-facts b{text-align:left}
-  .hero-photo figcaption{flex-direction:column;gap:2px}
-}
-</style>
+<meta name="description" content="Book Lauren Bush to host your event, panel, workshop or trivia night. In person in Atlanta, on video everywhere, and she travels.">
+<link rel="canonical" href="https://meetlaurenbush.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lauren Bush">
+<meta property="og:title" content="Lauren Bush | Host &amp; Civic Facilitator | Community Organizer | Educational Presenter"><meta property="og:description" content="Book Lauren Bush to host your event, panel, workshop or trivia night. In person in Atlanta, on video everywhere, and she travels."><meta property="og:url" content="https://meetlaurenbush.com/">
+<meta property="og:image" content="https://meetlaurenbush.com/assets/img/og-card.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261221">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="wordmark" href="#top">LAUREN <em>Bush</em><i></i></a>
-    <nav class="main" aria-label="Main">
-      <a href="#hosting">Hosting</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="talent-resume.html">Résumé</a>
-    </nav>
+    <a class="wordmark" href="#top" aria-label="Lauren Bush, home">LAUREN <em>Bush</em><i></i></a>
+    <nav class="main" aria-label="Main"><a href="project-live-hosting.html">Hosting</a><a href="#work">Work</a><a href="casting-sheet.html">Casting</a><a href="#about">About</a><a href="talent-resume.html">Résumé</a></nav>
     <a class="btn btn-pink btn-book" href="#book">Book Lauren</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
-    <a href="#hosting">Hosting</a>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="talent-resume.html">Résumé</a>
-    <a href="#book">Book Lauren →</a>
-  </nav>
+  <div class="mobile-nav" id="mobileNav"><a href="project-live-hosting.html">Hosting</a><a href="#work">Work</a><a href="casting-sheet.html">Casting</a><a href="#about">About</a><a href="talent-resume.html">Résumé</a><a href="#book">Book Lauren</a></div>
 </header>
-
-<main id="top">
-
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Host &amp; Civic Facilitator <b>|</b> Community Organizer <b>|</b> Educational Presenter</p>
-        <h1>Give me the mic.<span class="room">I host rooms people <span class="love">love</span> being in.</span></h1>
-        <p class="lede">Warm enough to win the room, prepared enough to run it, funny enough that they’ll remember both. I host, moderate and teach, live or virtual, for events, panels, workshops, webinars and brands. <strong>The homework’s already done.</strong></p>
-        <div class="cta-row">
-          <a class="btn btn-pink" href="#book">Book Lauren for 2027 →</a>
-          <a class="btn btn-outline" href="#work">See the work</a>
-        </div>
-        <p class="avail"><span class="dot"></span><b>Now booking 2027</b> &nbsp;·&nbsp; Atlanta &nbsp;·&nbsp; Virtual everywhere &nbsp;·&nbsp; Open to travel for the right room (client covers travel and lodging)</p>
-        <div class="watch">
-          <p class="watch-label">Watch Lauren in action</p>
-          <div class="watch-links">
-            <a class="watch-link" href="https://www.instagram.com/reel/Df5fynovLM3/" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1.2v9.6L10.4 6z"/></svg></span>Trivia night, live <small>Instagram ↗</small></a>
-            <a class="watch-link" href="https://www.instagram.com/reel/DgdcR83SRu2/" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1.2v9.6L10.4 6z"/></svg></span>Host skills, on camera <small>Instagram ↗</small></a>
-          </div>
-        </div>
-      </div>
-      <figure class="hero-photo">
-        <div class="frame">
-          <img src="assets/img/ecosystem/floral-glasses-approved-exact.jpg" alt="Lauren Bush beaming at the camera in a vibrant floral top, gold hoops on">
-        </div>
-        <figcaption><span><b>Lauren Bush</b> · Atlanta + virtual, open to travel</span><span class="place">with love</span></figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <section id="hosting" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-label">Hosting &amp; Facilitation</p>
-        <h2>Pick your room. I’ll bring the energy <span class="it">(and the run of show).</span></h2>
-        <p class="intro">One booking door, three clear assignments. Tell me about your people, and I’ll tell you exactly how I’d move them.</p>
-      </div>
-
-      <div class="paths">
-        <article class="path">
-          <p class="no">01 · The Mic</p>
-          <h3>Host &amp; Facilitate</h3>
-          <p class="desc">The person who holds the room so your program can land. Warm, quick-witted, and unflappable when the run of show goes sideways. Especially then.</p>
-          <ul>
-            <li>Corporate events, galas &amp; awards</li>
-            <li>Panel moderation &amp; fireside chats</li>
-            <li>Virtual event hosting, summits &amp; webinars</li>
-            <li>Trivia &amp; game nights</li>
-          </ul>
-          <a class="go" href="#book" data-type="host">Check my availability →</a>
-        </article>
-
-        <article class="path">
-          <p class="no">02 · The Brain</p>
-          <h3>Present &amp; Explain</h3>
-          <p class="desc">Complicated material, made human. Fifteen years of strategic communications and public health behind every clear, confident, actually-enjoyable read.</p>
-          <ul>
-            <li>Workshops &amp; trainings</li>
-            <li>Educational video presenting</li>
-            <li>Civic &amp; community facilitation</li>
-            <li>Candidate &amp; community storytelling training</li>
-          </ul>
-          <a class="go" href="#book" data-type="present">Check my availability →</a>
-        </article>
-
-        <article class="path">
-          <p class="no">03 · The Spark</p>
-          <h3>Create &amp; Activate</h3>
-          <p class="desc">Original brand storytelling with a strategist’s read on audiences. Concept, performance, voice and edit, all from one very enthusiastic hire.</p>
-          <ul>
-            <li>Brand experiences &amp; activations</li>
-            <li>Original creator films</li>
-            <li>Sponsored hosting &amp; interviews</li>
-            <li>Voiceover &amp; spokesperson work</li>
-          </ul>
-          <a class="go" href="#book" data-type="create">Check my availability →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <div class="proof">
-    <div class="wrap proof-grid">
-      <div class="proof-item"><p class="num"><em>Weekly</em></p><p><b>Current trivia host</b>. Six-round live shows every Tuesday. Strangers in, regulars out.</p></div>
-      <div class="proof-item"><p class="num">~500</p><p>Healthcare professionals reached through <b>TeamSTEPPS training I helped deliver</b>. I can hold a serious room too.</p></div>
-      <div class="proof-item"><p class="num">268</p><p><b>One-on-one community conversations</b>, door to door and screen to screen. Listening is the strategy.</p></div>
-      <div class="proof-item"><p class="num">21</p><p><b>Civic partner relationships</b> built through Spelman Women Vote, person by person.</p></div>
-    </div>
-  </div>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-label">Selected Work</p>
-        <h2>Don’t take my word for it. <span class="it">Watch the rooms.</span></h2>
-      </div>
-
-      <div class="work-grid">
-        <article class="work-item">
-          <div class="ph"><img src="assets/img/dirty-south-trivia-lauren-bush-wild-heaven.jpg" alt="Dirty South Trivia flyer: Lauren Bush in a neon beanie, hosting Tuesdays at 7 PM at Wild Heaven Beer, Avondale" style="object-position:50% 57%"></div>
-          <p class="meta"><span class="cat">Live Hosting</span><span class="yr">Oct 2026 to now</span></p>
-          <h3><a href="https://meetlaurenbush.com/project-live-hosting.html" target="_blank" rel="noopener">Dirty South Trivia</a></h3>
-          <p>Recurring six-round live shows at Wild Heaven Beer, Avondale: rules, timing, improvisation, multimedia, and live scoring. A room full of strangers, turned into regulars.</p>
-          <p class="outcome"><b>When the scoring failed mid-show, the room kept playing.</b> No dead air, no lost crowd. I carried the night when the tech couldn’t.</p>
-          <p class="role">Trivia Host <span>· Tuesdays, 7 PM · Atlanta</span></p>
-        </article>
-
-        <article class="work-item">
-          <div class="ph"><img src="assets/img/white-claw-host-film-poster.jpg" alt="Lauren Bush hosting the Honcho and White Claw Zero Proof branded film" style="object-position:50% 30%"></div>
-          <p class="meta"><span class="cat">Brand Film</span><span class="yr">2026</span></p>
-          <h3><a href="https://meetlaurenbush.com/project-live-hosting.html" target="_blank" rel="noopener">Honcho × White Claw Zero Proof</a></h3>
-          <p>A 137-second original branded hosting film, shot on location. It feels like a show your friends sent you.</p>
-          <p class="outcome"><b>One hire did all of it:</b> concept, hosting, performance and edit, with the brand woven into the fun.</p>
-          <p class="role">Honcho Brand Ambassador <span>· Host / On-Camera Talent / Creator / Editor</span></p>
-        </article>
-
-        <article class="work-item">
-          <div class="ph"><img src="assets/img/a5103/finance-intelligence-640.jpg" alt="Market chart from one of Lauren Bush’s financial education lessons" style="object-position:50% 30%"></div>
-          <p class="meta"><span class="cat">Educational Presenting</span><span class="yr">2024</span></p>
-          <h3><a href="https://meetlaurenbush.com/project-finance-explainer.html" target="_blank" rel="noopener">Black Women Invest: Abundance Unleashed</a></h3>
-          <p>Financial-education programming and presenting in Atlanta, plus curriculum and video modules for a 9,000-member investing community. Charts, explained like a person would.</p>
-          <p class="outcome"><b>Range you can book with confidence:</b> I also helped deliver TeamSTEPPS training to nearly 500 healthcare professionals. Money, medicine or your mission, I’ll make it land.</p>
-          <p class="role">Programming Lead / Presenter <span>· curriculum &amp; video modules</span></p>
-        </article>
-
-        <article class="work-item">
-          <div class="ph"><img src="assets/img/montis-poster-wide.jpg" alt="Still from Dear Diary, Lauren Bush's creator film for Montis" style="object-position:50% 32%"></div>
-          <p class="meta"><span class="cat">Original Creator Film</span><span class="yr">2026</span></p>
-          <h3><a href="https://meetlaurenbush.com/project-dear-diary-montis.html" target="_blank" rel="noopener">Dear Diary, for Montis</a></h3>
-          <p>Concept, voice, performance, and edit, all me, start to finish. An original little film for a footwear brand.</p>
-          <figure class="quote">
-            <blockquote>“This is too good 👏👏.”</blockquote>
-            <figcaption>Montis, on seeing the film</figcaption>
-          </figure>
-          <p class="role">Concept / Voice / Creator / Editor</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="civic">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-label">Civic Leadership</p>
-        <h2>Trusted in the rooms <span class="it">that matter.</span></h2>
-        <p class="intro">I show up for my city, too. People can tell when you’re performing care and when you’re actually doing it.</p>
-      </div>
-
-      <article class="civic-row">
-        <h3>MARTA Riders’ Advisory Council</h3>
-        <p>Appointed to represent riders across metro Atlanta, bringing real community input into the room where transit decisions get made.</p>
-        <p class="when">2026 to 2028</p>
-      </article>
-      <article class="civic-row">
-        <h3>Movement Labs</h3>
-        <p>Community engagement organizing, built the slow, friendly, person-by-person way: 1,689 attempts, 268 one-on-one conversations, and 169 voters reached.</p>
-        <p class="when">2026</p>
-      </article>
-      <article class="civic-row">
-        <h3>Spelman Women Vote</h3>
-        <p>Served as Partnerships Chair for NAASC’s nonpartisan civic-education initiative, building 21 partner relationships and bringing VOTE411 and VoteComing to about 100 people, including 75 Spelman students.</p>
-        <p class="when">Aug to Nov 2026</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap about-grid">
-      <figure class="about-photo">
-        <div class="frame">
-          <img src="assets/img/lauren-black-top.webp" alt="Editorial portrait of Lauren Bush in a leather jacket and gold hoop earrings">
-        </div>
-      </figure>
-      <div class="about-copy">
-        <p class="sec-label">About</p>
-        <h2>I love the mic. I do the <span class="it">homework.</span></h2>
-        <p class="body"><strong>I’m a strategist who genuinely likes being in the room,</strong> and a host who learns the assignment before I ever pick up the mic. I’ve spent more than fifteen years in strategic communications, public health and behavior change, and I bring all of it to your introductions, your panel questions and your explainers.</p>
-        <p class="body">As a senior leader I ran multidisciplinary teams and a public health communications portfolio. As a facilitator I helped deliver training to nearly 500 healthcare professionals. <strong>You get the warmth, the quick wit and the preparation.</strong></p>
-        <ul class="creds">
-          <li><b>Strategic communications</b><span>15+ years, senior leadership</span></li>
-          <li><b>Public health &amp; behavior change</b><span>campaigns, training, facilitation</span></li>
-          <li><b>Spelman College</b><span>B.A. International Studies, 2008</span></li>
-          <li><b>Emory Rollins School of Public Health</b><span>graduate study, epidemiology &amp; biostatistics</span></li>
-          <li><b>Based in Atlanta</b><span>virtual everywhere · open to travel, client-covered</span></li>
-        </ul>
-        <p class="haus-line">Need the strategy behind the moment? Messaging and communications counsel live at <a href="https://portfolio.haus" target="_blank" rel="noopener">Portfolio Haus</a>. Book the brain, the mic, or both.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="recommendations" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-label">Recommendations</p>
-        <h2>Recommended, <span class="it">in their words.</span></h2>
-      </div>
-      <div class="trust-grid">
-        <figure class="trust-item">
-          <blockquote>“People follow Lauren because she is a leader - they don’t feel like they are being ‘managed’.”</blockquote>
-          <figcaption><b>Mary McGorray, MD</b>Medical writer and educator</figcaption>
-        </figure>
-        <figure class="trust-item">
-          <blockquote>“Lauren works tirelessly after work hours and over the weekend to execute flawless meetings for Deans, Faculty, Students, and many important stakeholders.”</blockquote>
-          <figcaption><b>Eugene Anderson, Ph.D.</b>Senior executive, community impact and philanthropy</figcaption>
-        </figure>
-        <figure class="trust-item" style="grid-column:1/-1">
-          <blockquote>&ldquo;…her strategic brilliance, genuine warmth, thoughtful guidance, and exceptional follow-through enabled me to unlock and successfully complete a pivotal strategic initiative…&rdquo;</blockquote>
-          <figcaption><b>Michaela Samoudi</b>Founder, Multidimensional Might&reg;</figcaption>
-        </figure>
-        <figure class="trust-item">
-          <blockquote>“She is also very communicative and easily accessible. … It has been a pleasure knowing and working with Lauren.”</blockquote>
-          <figcaption><b>Lea Matar</b>Project manager, Emory Healthcare</figcaption>
-        </figure>
-        <figure class="trust-item">
-          <blockquote>“Lauren brings a broad range of expertise to bear on health research, communications, policy, and practice.”</blockquote>
-          <figcaption><b>Kim D’Abreu</b>Executive coach and transformation strategist</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-label">Before You Book</p>
-        <h2>Good questions, <span class="it">straight answers.</span></h2>
-      </div>
-      <div class="faq-list">
-        <details>
-          <summary>When are you booking, and where?</summary>
-          <p class="answer">Now booking <strong>2027 dates</strong>. I’m based in Atlanta for in-person hosting, I present <strong>virtually everywhere</strong>, and I’ll travel for the right room. If your date is sooner or still fuzzy, ask anyway. You’ll get a straight answer.</p>
-        </details>
-        <details>
-          <summary>How does travel work?</summary>
-          <p class="answer">For travel engagements, <strong>travel and lodging are covered by the client/event budget</strong> and scoped into the quote up front, so there are no surprises later. Tell us the city and dates in your inquiry and it’ll be handled cleanly from the first reply.</p>
-        </details>
-        <details>
-          <summary>How do I check availability?</summary>
-          <p class="answer">Use the <a href="#book">booking form below</a> or email <a href="mailto:laurenbush305@gmail.com?subject=Booking%20inquiry%20for%20Lauren%20Bush">laurenbush305@gmail.com</a> directly. The most helpful first note covers four things: the date, the room (who’s in it and how many), the format, and what has to land. Two minutes, tops.</p>
-        </details>
-        <details>
-          <summary>What does it cost?</summary>
-          <p class="answer">Every quote is <strong>scoped to the event</strong>. Format, program length, preparation, audience and travel all factor in. Share your budget range in the inquiry and you’ll get an honest answer on what fits, scoped to your room.</p>
-        </details>
-        <details>
-          <summary>Can we use photos and clips from the event in our marketing?</summary>
-          <p class="answer">Yes. <strong>Usage is scoped separately</strong> from the hosting or presenting fee. Tell us where the content will run and for how long (event recap, social, paid ads, broadcast), and it’ll be priced clearly alongside your quote. No perpetual-rights fine print, no surprises.</p>
-        </details>
-        <details>
-          <summary>What if we need strategy or messaging help too?</summary>
-          <p class="answer">That’s the other half of the house. Messaging, communications counsel, and campaign thinking live at <a href="https://portfolio.haus" target="_blank" rel="noopener">Portfolio Haus</a>, so you can book the brain, the mic, or both, and the strategy and the show will actually match.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="book">
-    <div class="wrap book-grid">
-      <div class="book-side">
-        <p class="sec-label">Book Lauren</p>
-        <h2>Let’s make your room the one they talk about <span class="it">on the drive home.</span></h2>
-        <p class="body">Tell me about the room: who’s in it, what has to land, and when. You’ll get a straight answer on availability and a quote scoped to your event. No runaround, promise.</p>
-        <ul class="book-facts">
-          <li><span>Now booking</span><b>2027 dates</b></li>
-          <li><span>Based</span><b>Atlanta, Georgia</b></li>
-          <li><span>Virtual</span><b>Everywhere</b></li>
-          <li><span>Travel</span><b>Open to travel for the right room</b></li>
-          <li><span>Travel &amp; lodging</span><b>Covered by client/event budget</b></li>
-          <li><span>Quotes</span><b>Scoped to event, prep &amp; travel</b></li>
-        </ul>
-        <p class="email-fallback">Prefer email? Write me directly at <a href="mailto:laurenbush305@gmail.com?subject=Booking%20inquiry%20for%20Lauren%20Bush">laurenbush305@gmail.com</a>. I read every one.</p>
-      </div>
-
-      <form id="inquiry" novalidate>
-        <h3>Check availability <span class="it">Let’s go.</span></h3>
-        <p class="sub">Pick the assignment, add the essentials. Two minutes, tops.</p>
-
-        <div class="types" role="group" aria-label="Inquiry type">
-          <button type="button" class="type-btn" data-type="host" aria-pressed="true">Host &amp; Facilitate<small>Events · panels · trivia</small></button>
-          <button type="button" class="type-btn" data-type="present" aria-pressed="false">Present &amp; Explain<small>Workshops · on-camera</small></button>
-          <button type="button" class="type-btn" data-type="create" aria-pressed="false">Create &amp; Activate<small>Brand film · activations</small></button>
-        </div>
-
-        <div class="f-row">
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Jordan Ellis"></div>
-          <div class="field"><label for="f-org">Organization</label><input id="f-org" name="org" autocomplete="organization" placeholder="Company or group"></div>
-        </div>
-        <div class="f-row">
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com"></div>
-          <div class="field"><label for="f-date">Event date</label><input id="f-date" name="date" type="date"></div>
-        </div>
-        <div class="f-row">
-          <div class="field"><label for="f-where">Where</label>
-            <select id="f-where" name="where">
-              <option>Atlanta, in person</option>
-              <option>Virtual</option>
-              <option>Travel engagement</option>
-              <option>Hybrid</option>
-            </select>
-          </div>
-          <div class="field"><label for="f-size">Audience size</label>
-            <select id="f-size" name="size">
-              <option>Under 50</option>
-              <option>50 – 200</option>
-              <option>200 – 1,000</option>
-              <option>1,000+</option>
-              <option>On-camera / no live audience</option>
-            </select>
-          </div>
-        </div>
-        <div class="f-row">
-          <div class="field"><label for="f-format">Format</label>
-            <select id="f-format" name="format">
-              <option>Live hosting / emcee</option>
-              <option>Panel moderation</option>
-              <option>Virtual event / webinar</option>
-              <option>Workshop / training</option>
-              <option>Educational video presenting</option>
-              <option>Civic / community facilitation</option>
-              <option>Brand activation / creator film</option>
-              <option>Trivia / game night</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="field"><label for="f-budget">Budget range</label>
-            <select id="f-budget" name="budget">
-              <option>Still scoping it</option>
-              <option>Under $1,000</option>
-              <option>$1,000 – $2,500</option>
-              <option>$2,500 – $5,000</option>
-              <option>$5,000+</option>
-            </select>
-          </div>
-        </div>
-        <div class="f-row">
-          <div class="field"><label for="f-city">City (or virtual)</label><input id="f-city" name="city" placeholder="Atlanta, GA or virtual"></div>
-          <div class="field"><label for="f-travel">Travel &amp; lodging covered?</label>
-            <select id="f-travel" name="travel">
-              <option>Not applicable (Atlanta / virtual)</option>
-              <option>Yes, covered by client/event budget</option>
-              <option>Not yet, let’s talk</option>
-            </select>
-          </div>
-        </div>
-        <div class="field"><label for="f-details">About the room</label>
-          <textarea id="f-details" name="details" placeholder="What is it, who’s in the audience, and what has to land? Run of show, program length, anything already booked…"></textarea>
-        </div>
-        <button class="btn btn-pink submit" type="submit">Send booking inquiry →</button>
-        <p class="form-note" id="formNote">Opens your email app with everything filled in. Just press send.</p>
-      </form>
-    </div>
-  </section>
-
+<main id="main">
+<section class="hero" id="top"><div class="wrap hero-grid">
+<div><h1>Give me the mic. <span class="room">I host rooms people <span class="love">love</span> being in.</span></h1>
+<p class="lede">Trivia nights, panels, galas, workshops and brand films. Warm enough to win the room, prepared enough to run it.</p>
+<div class="cta-row"><a class="btn btn-pink" href="#book">Book me for 2027</a><a class="btn btn-outline" href="https://www.instagram.com/reel/Df5fynovLM3/" target="_blank" rel="noopener">Watch me host</a></div>
+<p class="avail"><span class="dot"></span>In person in Atlanta, on video everywhere, and I travel.</p></div>
+<figure class="hero-photo"><div class="frame"><img src="assets/img/ecosystem/floral-glasses-approved-exact.jpg" alt="Lauren Bush smiling in black glasses and a floral top" fetchpriority="high"></div></figure>
+</div></section>
+<section id="hosting" class="warm"><div class="wrap">
+<div class="sec-head"><h2>What do you need?</h2></div>
+<div class="paths">
+<article class="path"><h3>A host</h3><ul><li>Corporate events and galas</li><li>Panels and fireside chats</li><li>Trivia and game nights</li><li>Virtual events and webinars</li></ul><a class="go" href="#book" data-format="Live hosting / emcee">Ask about a date</a></article>
+<article class="path"><h3>A presenter</h3><ul><li>Workshops and trainings</li><li>Educational videos</li><li>Community facilitation</li><li>Storytelling training for candidates and community groups</li></ul><a class="go" href="#book" data-format="Workshop / training">Ask about a workshop</a></article>
+<article class="path"><h3>A face for your brand</h3><ul><li>Original brand films</li><li>Sponsored hosting</li><li>Interviews at events</li><li>Voiceover and spokesperson work</li></ul><a class="go" href="#book" data-format="Brand activation / creator film">Ask about a film</a></article>
+</div></div></section>
+<section id="work"><div class="wrap">
+<div class="sec-head"><h2>See for <span class="it">yourself.</span></h2></div>
+<div class="work-grid">
+<article class="work-item"><div class="ph"><img src="assets/img/dirty-south-trivia-lauren-bush-wild-heaven.jpg" alt="Dirty South Trivia flyer: Lauren Bush in a neon beanie, hosting Tuesdays at 7 PM at Wild Heaven Beer, Avondale" loading="lazy" style="object-position:50% 57%"></div><p class="role">Tuesdays at 7, Wild Heaven Beer, Avondale</p><h3><a href="project-live-hosting.html">Dirty South Trivia</a></h3><p>Six rounds, every Tuesday. The night the scoring broke, the room kept playing.</p></article>
+<article class="work-item"><div class="ph"><img src="assets/img/scrambled-host-new.webp" alt="Lauren Bush with Michael Yo on the Scrambled Up set" loading="lazy" style="object-position:50% 24%"></div><p class="role">Television, 2026</p><h3><a href="project-scrambled-up.html">Scrambled Up</a></h3><p>I was a contestant on a TV game show. Yes, there was a buzzer.</p></article>
+<article class="work-item"><div class="ph"><img src="assets/img/white-claw-host-film-poster.jpg" alt="Lauren Bush hosting the Honcho and White Claw Zero Proof film" loading="lazy" style="object-position:50% 30%"></div><p class="role">Brand film, 2026</p><h3><a href="project-live-hosting.html#film">Honcho × White Claw Zero Proof</a></h3><p>Two minutes of hosting on location, with the sponsor right in the middle of the fun.</p></article>
+<article class="work-item"><div class="ph"><img src="assets/img/montis-poster-wide.jpg" alt="Still from Dear Diary, a film for Montis by Lauren Bush" loading="lazy" style="object-position:50% 32%"></div><p class="role">Creator film, 2026</p><h3><a href="project-dear-diary-montis.html">Dear Diary, for Montis</a></h3><p>A little film about a pair of shoes. The idea, the voice and the edit are mine.</p><p class="pull">“This is too good 👏👏.” Montis</p></article>
+</div><p style="margin-top:48px"><a class="text-link" href="casting-sheet.html">See everything on my casting sheet</a></p></div></section>
+<section id="about" class="warm"><div class="wrap about-grid">
+<figure class="about-photo"><div class="frame"><img src="assets/img/host-celsius-main-a52.jpg" alt="Lauren Bush smiling with a microphone at a live league night" loading="lazy" style="object-position:50% 20%"></div></figure>
+<div class="about-copy"><h2>I love the mic. I do the <span class="it">homework.</span></h2>
+<p class="body">I’ve spent more than fifteen years in strategic communications and public health, so I’ll learn your subject before I ever pick up the mic. I helped train nearly 500 health care professionals, and I host trivia at a brewery on Tuesdays. Same job, different snacks.</p>
+<ul class="creds" id="civic"><li><b>MARTA Riders’ Advisory Council</b><span>Member, 2026 to 2028</span></li><li><b>Spelman Women Vote</b><span>Partnerships Chair, 21 partner relationships</span></li><li><b>Movement Labs</b><span>268 one-on-one conversations with neighbors</span></li><li><b>Spelman College</b><span>B.A. International Studies, 2008</span></li></ul>
+<p class="haus-line">Need help with what to say? That’s my other job, at <a href="https://portfolio.haus" target="_blank" rel="noopener">Portfolio Haus</a>.</p></div>
+</div></section>
+<section id="recommendations"><div class="wrap">
+<div class="sec-head"><h2>They said it, <span class="it">not me.</span></h2></div>
+<div class="trust-grid three">
+<figure class="trust-item"><blockquote>“People follow Lauren because she is a leader - they don’t feel like they are being ‘managed’.”</blockquote><figcaption><b>Mary McGorray, MD</b>Medical writer and educator</figcaption></figure>
+<figure class="trust-item"><blockquote>“…her strategic brilliance, genuine warmth, thoughtful guidance, and exceptional follow-through…”</blockquote><figcaption><b>Michaela Samoudi</b>Founder, Multidimensional Might®</figcaption></figure>
+<figure class="trust-item"><blockquote>“If she has any fault, it is adding to the assignments, doing more than what was asked.”</blockquote><figcaption><b>Eugene Anderson, Ph.D.</b>Senior executive, community impact and philanthropy</figcaption></figure>
+</div></div></section>
+<section id="faq" style="padding-top:0"><div class="wrap faq-grid">
+<img class="shot" src="assets/img/photos/hold-on.webp" width="1200" height="967" loading="lazy" alt="Lauren Bush in a yellow sweater, eyes closed and hands up, as if to say hold on, let me explain.">
+<div><h2 style="margin-bottom:28px">Okay, wait. Before you book.</h2><div class="faq-list">
+<details><summary>Will you travel?</summary><p class="answer">Yes. You cover travel and lodging, and I put it in the quote up front so nobody gets surprised.</p></details>
+<details><summary>What does it cost?</summary><p class="answer">It depends on the length, the prep, the crowd and the travel. Tell me your budget and I’ll tell you what fits.</p></details>
+<details><summary>Can we use photos and clips from the event?</summary><p class="answer">Yes. Tell me where they’ll run and for how long, and I’ll price that next to the hosting so you can see both.</p></details>
+<details><summary>What if we don’t have a plan yet?</summary><p class="answer">Tell me what you’ve got. I can help you build the run of show, too.</p></details>
+</div></div></div></section>
+<section id="book"><div class="wrap book-grid">
+<div class="book-side"><h2>Tell me about <span class="it">your room.</span></h2><p class="body">Who’s coming, when, and what you want them talking about on the drive home. I’ll tell you if I’m free and what it would cost.</p>
+<p class="email-fallback">Rather just email? <a href="mailto:laurenbush305@gmail.com?subject=Booking%20Lauren%20Bush">laurenbush305@gmail.com</a></p></div>
+<form id="inquiry" novalidate>
+<div class="f-row"><div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div><div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div></div>
+<div class="f-row"><div class="field"><label for="f-format">What do you need?</label><select id="f-format" name="format"><option>Live hosting / emcee</option><option>Panel moderation</option><option>Virtual event / webinar</option><option>Workshop / training</option><option>Educational video presenting</option><option>Civic / community facilitation</option><option>Brand activation / creator film</option><option>Trivia / game night</option><option>Something else</option></select></div>
+<div class="field"><label for="f-date">Date, if you have one</label><input id="f-date" name="date" type="date"></div></div>
+<div class="f-row"><div class="field"><label for="f-where">Where</label><input id="f-where" name="where" placeholder="City, or virtual"></div>
+<div class="field"><label for="f-budget">Budget</label><select id="f-budget" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 or more</option></select></div></div>
+<div class="field"><label for="f-details">Tell me more</label><textarea id="f-details" name="details" placeholder="Who’s in the room, and about how many?"></textarea></div>
+<button class="btn btn-pink submit" type="submit">Write my email</button>
+<p class="form-note" id="formNote" role="status">This opens your email app with everything filled in. You press send.</p>
+</form></div></section>
 </main>
-
 <footer>
   <div class="wrap foot">
-    <a class="wordmark" href="#top">LAUREN <em>Bush</em><i></i></a>
-    <nav aria-label="Footer">
-      <a href="#hosting">Hosting</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-      <a href="#book">Book Lauren</a>
-    </nav>
-    <span>Atlanta + Virtual · Open to travel · Now booking 2027 · <span class="signoff">see you in the room.</span></span>
+    <a class="wordmark" href="#top" aria-label="Lauren Bush, home">LAUREN <em>Bush</em><i></i></a>
+    <span class="soc"><a href="https://www.instagram.com/islandvibes305/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@islandvibes305" target="_blank" rel="noopener">TikTok</a><a href="https://www.linkedin.com/in/lauren-bush-305/" target="_blank" rel="noopener">LinkedIn</a><a href="https://portfolio.haus" target="_blank" rel="noopener">Portfolio Haus</a></span>
+    <span class="signoff">see you in the room.</span>
   </div>
 </footer>
-
 <script>
-var burger = document.getElementById('burger');
-var mobileNav = document.getElementById('mobileNav');
-burger.addEventListener('click', function () {
-  var open = mobileNav.classList.toggle('open');
-  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
-mobileNav.addEventListener('click', function (e) {
-  if (e.target.tagName === 'A') { mobileNav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
-});
-
-var typeLabels = {
-  host: 'Host & Facilitate (events, panels, trivia)',
-  present: 'Present & Explain (workshops, on-camera explainers)',
-  create: 'Create & Activate (brand film, activations)'
-};
-var currentType = 'host';
-function setType(t) {
-  if (!typeLabels[t]) return;
-  currentType = t;
-  document.querySelectorAll('.type-btn').forEach(function (b) {
-    b.setAttribute('aria-pressed', b.dataset.type === t ? 'true' : 'false');
-  });
-}
-document.querySelectorAll('.type-btn').forEach(function (b) {
-  b.addEventListener('click', function () { setType(b.dataset.type); });
-});
-document.querySelectorAll('[data-type]').forEach(function (a) {
-  if (a.classList.contains('type-btn')) return;
-  a.addEventListener('click', function () { setType(a.dataset.type); });
-});
-
-document.getElementById('inquiry').addEventListener('submit', function (e) {
+var burger=document.getElementById('burger'),mobileNav=document.getElementById('mobileNav');
+burger.addEventListener('click',function(){var o=mobileNav.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false')});
+mobileNav.addEventListener('click',function(e){if(e.target.tagName==='A'){mobileNav.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+document.querySelectorAll('[data-format]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('f-format').value=a.dataset.format})});
+document.getElementById('inquiry').addEventListener('submit',function(e){
   e.preventDefault();
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-  var name = v('f-name'), email = v('f-email');
-  var note = document.getElementById('formNote');
-  if (!name || !email || email.indexOf('@') < 0) {
-    note.textContent = 'Add your name and a valid email so I can write back, then hit send again.';
-    note.style.color = 'var(--pink-deep)';
-    (!name ? document.getElementById('f-name') : document.getElementById('f-email')).focus();
-    return;
-  }
-  note.style.color = '';
-  note.textContent = 'Opening your email app with everything filled in. Just press send.';
-  var lines = [
-    'Hi Lauren,', '',
-    'I would like to check your availability.', '',
-    'Assignment: ' + typeLabels[currentType],
-    'Name: ' + name,
-    'Organization: ' + (v('f-org') || 'Not given'),
-    'Email: ' + email,
-    'Event date: ' + (v('f-date') || 'Flexible / TBD'),
-    'Where: ' + v('f-where'),
-    'City / virtual: ' + (v('f-city') || 'Not given'),
-    'Format: ' + v('f-format'),
-    'Audience size: ' + v('f-size'),
-    'Budget range: ' + v('f-budget'),
-    'Travel & lodging covered: ' + v('f-travel'), '',
-    'About the room:',
-    v('f-details') || 'Not given'
-  ];
-  var subject = 'Booking inquiry: ' + typeLabels[currentType].split(' (')[0] + (v('f-date') ? ' · ' + v('f-date') : '');
-  window.location.href = 'mailto:laurenbush305@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  var v=function(id){return document.getElementById(id).value.trim()},note=document.getElementById('formNote');
+  if(!v('f-name')||!/^\S+@\S+\.\S+$/.test(v('f-email'))){note.textContent='Add your name and a working email so I can write you back.';note.style.color='var(--pink-deep)';document.getElementById(v('f-name')?'f-email':'f-name').focus();return}
+  note.style.color='';note.textContent='Opening your email app. Press send when it looks right.';
+  var L=['Hi Lauren,','','I’d like to check a date with you.','','Name: '+v('f-name'),'Email: '+v('f-email'),'What I need: '+v('f-format'),'Date: '+(v('f-date')||'Not set yet'),'Where: '+(v('f-where')||'Not set yet'),'Budget: '+v('f-budget'),'','More about it:',v('f-details')||'I’ll fill you in.'];
+  window.location.href='mailto:laurenbush305@gmail.com?subject='+encodeURIComponent('Booking: '+v('f-format')+(v('f-date')?', '+v('f-date'):''))+'&body='+encodeURIComponent(L.join('\n'));
 });
 </script>
 </body>
