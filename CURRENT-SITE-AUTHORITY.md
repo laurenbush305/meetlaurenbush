@@ -4,7 +4,7 @@ Lauren asked for the whole site to feel like one place, with fewer words. This r
 
 - Every page shares one stylesheet: `assets/css/site.css`. Do not add override files. The older `a5*.css`, `lbtv-main.css` and `tidy-20261221.css` files are no longer loaded.
 - Same menu on every page: Hosting, Work, Casting, About, Résumé, Book Lauren.
-- Every booking button goes to the form at `index.html#book`, which writes an email to laurenbush305@gmail.com.
+- Every booking button goes to the form at `index.html#book`, which writes an email to laurenbush305@gmail.com. When a Web3Forms access key is in `data-key` on the form, it sends straight from the page and only falls back to email if sending fails.
 - Color: white, soft peach (#fff3ee), black, pink (#d81b60). Aqua only in the name and the thin photo line. Warm and sophisticated, never neon.
 - Voice: first person, plain, funny. No em dashes. Quotes from reviewers are word for word.
 

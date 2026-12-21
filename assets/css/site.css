@@ -332,3 +332,9 @@ nav.main a[aria-current]{color:#ff8fb8}
  .print-page{break-after:page}.print-page:last-child{break-after:auto}.print-header{display:flex;gap:18pt;align-items:center;margin-bottom:12pt}.print-header img{width:120pt;border-radius:8pt}
  .print-title{font-size:26pt;font-weight:900;line-height:1.1}.print-label{color:#c2185b;font-weight:700}.print-section-title{font-size:14pt;font-weight:900;margin:14pt 0 4pt}.print-row{padding:5pt 0;border-bottom:.5pt solid #ccc}.print-footer{margin-top:12pt;color:#555}
 }
+
+.sent{background:#fff;color:#14181b;border-radius:18px;padding:48px 36px;align-self:start;outline:none}
+.sent h3{margin:0 0 10px;font-size:34px;color:inherit}
+.sent p{margin:0;color:inherit;overflow-wrap:anywhere}
+.form-note a{color:var(--pink-deep);font-weight:700}
+.submit:disabled{opacity:.7;cursor:default}
