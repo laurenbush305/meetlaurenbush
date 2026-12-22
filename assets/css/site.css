@@ -259,7 +259,9 @@ footer nav a:hover{text-decoration:underline;text-decoration-color:var(--aqua);t
 @media (max-width:960px){
   nav.main{display:none}
   .burger{display:block}
-  .bar .btn-book{display:none}
+  .bar .btn-book{margin-left:auto;padding:11px 18px;font-size:14px;white-space:nowrap}
+  .bar{gap:12px}
+  .burger{margin-left:0;flex:none}
   .hero-grid{grid-template-columns:1fr}
   .hero-photo{justify-self:start;max-width:480px}
   .proof-grid{grid-template-columns:1fr 1fr}
@@ -269,6 +271,9 @@ footer nav a:hover{text-decoration:underline;text-decoration-color:var(--aqua);t
   .about-photo{max-width:440px}
 }
 @media (max-width:560px){
+  .wordmark{font-size:13px;letter-spacing:.08em}
+  .wordmark em{font-size:21px}
+  .bar .btn-book{padding:9px 14px;font-size:13px}
   .types{grid-template-columns:1fr}
   .type-btn{min-height:0}
   .f-row{grid-template-columns:1fr}
@@ -339,3 +344,5 @@ nav.main a[aria-current]{color:#ff8fb8}
 .sent p{margin:0;color:inherit;overflow-wrap:anywhere}
 .form-note a{color:var(--pink-deep);font-weight:700}
 .submit:disabled{opacity:.7;cursor:default}
+
+@media(max-width:350px){.bar .btn-book{display:none}.burger{margin-left:auto}}
