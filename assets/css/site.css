@@ -176,6 +176,7 @@ h2 .it{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--pi
 #book h2 .it{color:#5fe3f2}
 .book-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(48px,7vw,96px)}
 .book-side p.body{color:#cfd8dc;font-size:18px;line-height:1.72;max-width:30em;margin-top:24px}
+.book-photo{display:block;width:min(100%,260px);aspect-ratio:4/5;object-fit:cover;object-position:64% 14%;border-radius:24px;margin-top:36px}
 .book-facts{margin-top:40px;border-top:1px solid rgba(255,255,255,.18)}
 .book-facts li{list-style:none;display:flex;justify-content:space-between;gap:28px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15.5px}
 .book-facts span{color:#9fb0b8}
