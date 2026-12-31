@@ -11,7 +11,10 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Lauren Bush">
 <meta property="og:title" content="Lauren Bush | Host &amp; Civic Facilitator | Community Organizer | Educational Presenter"><meta property="og:description" content="Book Lauren Bush to host your event, panel, workshop or trivia night. In person in Atlanta, on video everywhere, and she travels."><meta property="og:url" content="https://meetlaurenbush.com/">
 <meta property="og:image" content="https://meetlaurenbush.com/assets/img/og-lauren-studio.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261222b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261231hero27">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,13 +28,33 @@
   <div class="mobile-nav" id="mobileNav"><a href="project-live-hosting.html">Hosting</a><a href="#work">Work</a><a href="casting-sheet.html">Casting</a><a href="#about">About</a><a href="talent-resume.html">Résumé</a><a href="#book">Book Lauren</a></div>
 </header>
 <main id="main">
-<section class="hero" id="top"><div class="wrap hero-grid">
-<div><h1>Give me the mic. <span class="room">I host rooms people <span class="love">love</span> being in.</span></h1>
-<p class="lede">Trivia nights, panels, galas, workshops and brand films. Warm enough to win the room, prepared enough to run it.</p>
-<div class="cta-row"><a class="btn btn-pink" href="#book">Book me for 2027</a><a class="btn btn-outline" href="https://www.instagram.com/reel/Df5fynovLM3/" target="_blank" rel="noopener">Watch me host</a></div>
-<p class="avail"><span class="dot"></span>In person in Atlanta, on video everywhere, and I travel.</p></div>
-<figure class="hero-photo"><div class="frame"><img src="assets/img/photos/lauren-studio-smile.webp" width="1080" height="1350" alt="Lauren Bush smiling in a studio portrait, with long dark hair, gold hoops and a tropical print top" fetchpriority="high"></div></figure>
-</div></section>
+<section class="hero hero27" id="top">
+<div class="hero27-aqua" aria-hidden="true"></div>
+<div class="hero27-ghost" aria-hidden="true">ON AIR</div>
+<div class="hero27-halftone" aria-hidden="true"></div>
+<div class="wrap hero27-grid">
+<div class="hero27-copy">
+<p class="onair-pill"><span class="onair-dot" aria-hidden="true"></span>Now booking 2027</p>
+<h1 class="hero27-h1"><span class="h1-line">Give me</span> <span class="h1-line">the <span class="mic">mic.</span></span> <span class="strap"><span class="strap-in">I host rooms people love being in.</span></span></h1>
+<p class="lede hero27-lede">Trivia nights, panels, galas, workshops and brand films. Warm enough to win the room, prepared enough to run it.</p>
+<div class="cta-row hero27-ctas"><a class="btn btn-pink" href="#book">Book me for 2027</a><a class="btn btn-outline" href="https://www.instagram.com/reel/Df5fynovLM3/" target="_blank" rel="noopener">Watch me host</a><a class="hero27-worklink" href="#work">See the work</a></div>
+<p class="avail"><span class="dot"></span>In person in Atlanta, on video everywhere, and I travel.</p>
+<ul class="proof-row" aria-label="Lauren's roles"><li>Live host</li><li>Civic facilitator</li><li>Community organizer</li><li>Educator</li></ul>
+</div>
+<figure class="hero27-photo">
+<div class="photo-stack" data-parallax-wrap>
+<div class="layer layer-aqua" data-depth="10" aria-hidden="true"></div>
+<div class="layer layer-black" data-depth="18" aria-hidden="true"></div>
+<div class="frame27" data-depth="4"><img src="assets/img/photos/lauren-studio-smile.webp" width="1080" height="1350" alt="Lauren Bush smiling in a studio portrait, with long dark hair, gold hoops and a tropical print top" fetchpriority="high">
+<span class="tick tick-tl" aria-hidden="true"></span><span class="tick tick-br" aria-hidden="true"></span>
+<div class="badge27" data-depth="26" aria-hidden="true"><svg viewBox="0 0 120 120" role="presentation"><defs><path id="badgeCirc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path></defs><text><textPath href="#badgeCirc">NOW BOOKING 2027 &#8226; NOW BOOKING 2027 &#8226;</textPath></text></svg><span class="badge-star">&#10022;</span></div>
+<div class="lower-third"><p class="lt-line1"><strong>Lauren Bush</strong><span class="lt-sep" aria-hidden="true"></span><span>Live from Atlanta</span></p><p class="lt-line2">Host &#183; Facilitator &#183; Organizer</p></div>
+</div>
+</div>
+</figure>
+</div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Trivia nights &#9670; Panels &#9670; Galas &#9670; Workshops &#9670; Brand films &#9670; Atlanta &#8594; Everywhere &#9670;&nbsp;</span><span>Trivia nights &#9670; Panels &#9670; Galas &#9670; Workshops &#9670; Brand films &#9670; Atlanta &#8594; Everywhere &#9670;&nbsp;</span></div></div>
+</section>
 <section id="hosting" class="warm"><div class="wrap">
 <div class="sec-head"><h2>What do you need?</h2></div>
 <div class="paths">
@@ -128,6 +151,33 @@ inquiry.addEventListener('submit',function(e){
   })
   .finally(function(){clearTimeout(timer)});
 });
+</script>
+<script>
+// Hero 2027 parallax: pointer-fine only, fully off with reduced motion.
+(function(){
+  var hero=document.querySelector('.hero27');
+  if(!hero)return;
+  var fine=window.matchMedia('(pointer:fine)');
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var layers=hero.querySelectorAll('[data-depth]');
+  if(!fine.matches||calm.matches)return;
+  var raf=null;
+  hero.addEventListener('pointermove',function(e){
+    if(raf)return;
+    raf=requestAnimationFrame(function(){
+      raf=null;
+      var r=hero.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      layers.forEach(function(el){
+        var d=parseFloat(el.getAttribute('data-depth'))||0;
+        el.style.translate=(x*d)+'px '+(y*d)+'px';
+      });
+    });
+  });
+  hero.addEventListener('pointerleave',function(){
+    layers.forEach(function(el){el.style.translate='0px 0px'});
+  });
+})();
 </script>
 </body>
 </html>
