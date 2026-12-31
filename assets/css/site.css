@@ -524,3 +524,6 @@ nav.main a[aria-current]{color:#ff8fb8}
   .ticker-track,.badge27 svg,.onair-dot{animation:none!important}
   .photo-stack .layer,.frame27,.badge27{translate:none!important}
 }
+
+/* ---------- tidy 2026-12-31: mobile nav active page matches desktop ---------- */
+.mobile-nav a[aria-current]{color:#ff8fb8}
